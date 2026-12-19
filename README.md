@@ -1,4 +1,5 @@
 # RepoImpact
+<<<<<<< HEAD
 
 Change impact analysis for Java repositories: which methods, and which tests, may be affected by a commit or pull request.
 Java 21, Spring Boot 3.3.5, Maven.
@@ -34,3 +35,6 @@ protected endpoint answers 401.
 
 ## Evaluation
 See `evaluation/README.md`.
+=======
+Automated code change impact analysis and intelligent test selection platform for GitHub repositories.
+>>>>>>> a8afb174c745c8401941ceedd5438b72647b7290

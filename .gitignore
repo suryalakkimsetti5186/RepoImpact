@@ -1,6 +1,5 @@
-evaluation/datasets/real/
-evaluation/results/
 target/
+.idea/
 .env
-*.env
-!.env.example
+*.log
+*.db
