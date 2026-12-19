@@ -1,0 +1,43 @@
+{
+  "name": "initializers",
+  "type": "scenario",
+  "groundTruth": "manual: written by hand from the source and cross-checked against the Java compiler (javac)",
+  "description": "Static and instance initializer blocks, field initializers that call methods, constructor chaining with this(...), superclasses without constructors, a static constant versus a static field with an initializer. Only calls are scored here; initialization links are not method calls.",
+  "edges": [
+    {
+      "caller": "init.Grand#<field:g>()",
+      "callee": "init.Grand#grandValue()",
+      "kind": "exact"
+    },
+    {
+      "caller": "init.Grand#<static-init:1>()",
+      "callee": "init.Grand#gs()",
+      "kind": "exact"
+    },
+    {
+      "caller": "init.Parent#<instance-init:1>()",
+      "callee": "init.Parent#pi()",
+      "kind": "exact"
+    },
+    {
+      "caller": "init.Child#<init>()",
+      "callee": "init.Child#work()",
+      "kind": "exact"
+    },
+    {
+      "caller": "init.Child#<init>(int)",
+      "callee": "init.Child#<init>()",
+      "kind": "exact"
+    },
+    {
+      "caller": "init.Holder#<field:REG>()",
+      "callee": "init.Holder#build()",
+      "kind": "exact"
+    },
+    {
+      "caller": "init.Holder#<static-init:1>()",
+      "callee": "init.Holder#boot()",
+      "kind": "exact"
+    }
+  ]
+}

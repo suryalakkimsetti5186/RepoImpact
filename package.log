@@ -1,0 +1,1052 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.repoimpact:repoimpact >----------------------
+[INFO] Building RepoImpact 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ repoimpact ---
+[INFO] Deleting D:\repo\7.5a\repoimpact\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ repoimpact ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ repoimpact ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 178 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ repoimpact ---
+[INFO] Copying 114 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ repoimpact ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 123 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ repoimpact ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.repoimpact.analysis.AnonymousIdentityTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.312 s -- in com.repoimpact.analysis.AnonymousIdentityTest
+[INFO] Running com.repoimpact.analysis.ContextTrackingTest
+16:14:18.647 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:18.712 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:18.773 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:18.833 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:18.878 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:18.934 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:18.957 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:18.996 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:19.032 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:19.072 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:19.095 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.152 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:19.199 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:19.218 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.265 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:19.303 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:19.348 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:14:19.366 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 16 classes, 0 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.103 s -- in com.repoimpact.analysis.ContextTrackingTest
+[INFO] Running com.repoimpact.analysis.EnumConstantBodyTest
+16:14:19.429 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 5 classes, 5 calls resolved by solver, 1 fell back to heuristic
+16:14:19.481 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 5 classes, 5 calls resolved by solver, 1 fell back to heuristic
+16:14:19.508 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 5 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.531 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 5 classes, 5 calls resolved by solver, 1 fell back to heuristic
+16:14:19.541 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 5 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.555 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 5 classes, 5 calls resolved by solver, 1 fell back to heuristic
+16:14:19.577 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 5 classes, 5 calls resolved by solver, 1 fell back to heuristic
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.209 s -- in com.repoimpact.analysis.EnumConstantBodyTest
+[INFO] Running com.repoimpact.analysis.FallbackOverloadRulesTest
+16:14:19.597 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.629 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:19.638 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.658 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:19.666 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.693 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:19.705 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.725 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:19.733 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.758 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:19.771 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.799 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:19.811 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.840 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:19.846 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.862 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:19.872 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.886 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:19.895 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.909 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:19.916 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.932 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:19.941 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.956 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:19.962 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:19.976 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.396 s -- in com.repoimpact.analysis.FallbackOverloadRulesTest
+[INFO] Running com.repoimpact.analysis.FallbackResolutionTest
+16:14:20.009 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 1 calls resolved by solver, 8 fell back to heuristic
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.repoimpact.analysis.FallbackResolutionTest
+[INFO] Running com.repoimpact.analysis.GenericInheritanceTest
+16:14:20.102 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:14:20.131 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:20.221 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:14:20.254 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:20.347 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:14:20.378 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:20.429 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:14:20.458 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:20.510 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:14:20.523 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:20.576 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:14:20.606 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:20.651 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:14:20.676 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:20.732 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:14:20.751 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:20.818 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:14:20.832 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:20.887 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:14:20.910 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 13 files: 13 classes, 0 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.889 s -- in com.repoimpact.analysis.GenericInheritanceTest
+[INFO] Running com.repoimpact.analysis.ImplicitCallsTest
+16:14:20.947 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 3 calls resolved by solver, 0 fell back to heuristic
+16:14:20.962 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 3 calls resolved by solver, 0 fell back to heuristic
+16:14:20.969 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:20.987 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 3 calls resolved by solver, 0 fell back to heuristic
+16:14:20.992 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.005 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 3 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.092 s -- in com.repoimpact.analysis.ImplicitCallsTest
+[INFO] Running com.repoimpact.analysis.InitializationSemanticsTest
+16:14:21.035 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 9 classes, 7 calls resolved by solver, 0 fell back to heuristic
+16:14:21.062 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 9 classes, 7 calls resolved by solver, 0 fell back to heuristic
+16:14:21.087 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 9 classes, 7 calls resolved by solver, 0 fell back to heuristic
+16:14:21.112 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 9 classes, 7 calls resolved by solver, 0 fell back to heuristic
+16:14:21.120 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 9 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.137 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 9 classes, 7 calls resolved by solver, 0 fell back to heuristic
+16:14:21.157 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 9 classes, 7 calls resolved by solver, 0 fell back to heuristic
+16:14:21.164 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 9 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.196 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 9 classes, 7 calls resolved by solver, 0 fell back to heuristic
+16:14:21.205 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 9 classes, 0 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.199 s -- in com.repoimpact.analysis.InitializationSemanticsTest
+[INFO] Running com.repoimpact.analysis.JavaRepoAnalyzerTest
+16:14:21.242 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 10 files: 10 classes, 7 calls resolved by solver, 0 fell back to heuristic
+16:14:21.257 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 10 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in com.repoimpact.analysis.JavaRepoAnalyzerTest
+[INFO] Running com.repoimpact.analysis.JdkSubtypeTest
+16:14:21.273 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.298 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 2 fell back to heuristic
+16:14:21.306 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.326 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 2 fell back to heuristic
+16:14:21.334 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.350 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 2 fell back to heuristic
+16:14:21.357 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.374 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 2 fell back to heuristic
+16:14:21.382 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.390 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.406 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 2 fell back to heuristic
+16:14:21.414 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.431 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 2 fell back to heuristic
+16:14:21.437 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 0 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.175 s -- in com.repoimpact.analysis.JdkSubtypeTest
+[INFO] Running com.repoimpact.analysis.LocationKeyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.repoimpact.analysis.LocationKeyTest
+[INFO] Running com.repoimpact.analysis.MethodReferenceTest
+16:14:21.465 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.476 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.540 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 10 calls resolved by solver, 2 fell back to heuristic
+16:14:21.587 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 10 calls resolved by solver, 2 fell back to heuristic
+16:14:21.600 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.652 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 10 calls resolved by solver, 2 fell back to heuristic
+16:14:21.668 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.703 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 10 calls resolved by solver, 2 fell back to heuristic
+16:14:21.712 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.753 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 10 calls resolved by solver, 2 fell back to heuristic
+16:14:21.764 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.795 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 10 calls resolved by solver, 2 fell back to heuristic
+16:14:21.803 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.834 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 10 calls resolved by solver, 2 fell back to heuristic
+16:14:21.842 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.877 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 10 calls resolved by solver, 2 fell back to heuristic
+16:14:21.885 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.897 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:21.929 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 10 calls resolved by solver, 2 fell back to heuristic
+16:14:21.997 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 10 calls resolved by solver, 2 fell back to heuristic
+16:14:22.016 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:22.068 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 10 calls resolved by solver, 2 fell back to heuristic
+16:14:22.077 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:22.105 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 10 calls resolved by solver, 2 fell back to heuristic
+16:14:22.114 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.671 s -- in com.repoimpact.analysis.MethodReferenceTest
+[INFO] Running com.repoimpact.analysis.OverloadResolutionTest
+16:14:22.134 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 11 calls resolved by solver, 0 fell back to heuristic
+16:14:22.140 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 0 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.repoimpact.analysis.OverloadResolutionTest
+[INFO] Running com.repoimpact.analysis.QualifiedIdentifiersTest
+16:14:22.167 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 6 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:14:22.181 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 6 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:14:22.188 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 6 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:22.202 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 6 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:14:22.217 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 6 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:14:22.234 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 6 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:14:22.256 [main] WARN com.repoimpact.analysis.JavaRepoAnalyzer -- analysis warning: Could not parse Broken.java: (line 4,col 21) Parse error. Found "{", expected one of  ")" "@" "abstract" "boolean" "byte" "char" "default" "double" "enum" "exports" "final" "float" "int" "long" "module" "native" "non-sealed" "open" "opens" "permits" "private" "protected" "provides" "public" "record" "requires" "sealed" "short" "static" "strictfp" "synchronized" "to" "transient" "transitive" "uses" "volatile" "when" "with" "yield" <IDENTIFIER>
+16:14:22.256 [main] WARN com.repoimpact.analysis.JavaRepoAnalyzer -- analysis warning: Duplicate class 'same.Dup' in b/Dup.java skipped
+16:14:22.256 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 2 classes, 0 calls resolved by solver, 2 fell back to heuristic
+16:14:22.273 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 6 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:14:22.286 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 6 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:14:22.299 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 6 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:14:22.306 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 6 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:22.315 [main] WARN com.repoimpact.analysis.JavaRepoAnalyzer -- analysis warning: Could not parse Broken.java: (line 4,col 21) Parse error. Found "{", expected one of  ")" "@" "abstract" "boolean" "byte" "char" "default" "double" "enum" "exports" "final" "float" "int" "long" "module" "native" "non-sealed" "open" "opens" "permits" "private" "protected" "provides" "public" "record" "requires" "sealed" "short" "static" "strictfp" "synchronized" "to" "transient" "transitive" "uses" "volatile" "when" "with" "yield" <IDENTIFIER>
+16:14:22.315 [main] WARN com.repoimpact.analysis.JavaRepoAnalyzer -- analysis warning: Duplicate class 'same.Dup' in b/Dup.java skipped
+16:14:22.315 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 2 classes, 0 calls resolved by solver, 2 fell back to heuristic
+16:14:22.344 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 6 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:14:22.360 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 6 classes, 0 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.210 s -- in com.repoimpact.analysis.QualifiedIdentifiersTest
+[INFO] Running com.repoimpact.analysis.QualifiedThisTest
+16:14:22.393 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 3 classes, 0 calls resolved by solver, 1 fell back to heuristic
+16:14:22.401 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 3 classes, 0 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.repoimpact.analysis.QualifiedThisTest
+[INFO] Running com.repoimpact.analysis.RecordConstructorTest
+16:14:22.453 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 2 calls resolved by solver, 3 fell back to heuristic
+16:14:22.470 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 2 calls resolved by solver, 3 fell back to heuristic
+16:14:22.480 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:22.505 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 2 calls resolved by solver, 3 fell back to heuristic
+16:14:22.525 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 2 calls resolved by solver, 3 fell back to heuristic
+16:14:22.532 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 0 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.129 s -- in com.repoimpact.analysis.RecordConstructorTest
+[INFO] Running com.repoimpact.analysis.ResolutionBenchmarkTest
+16:14:22.645 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 31 calls resolved by solver, 2 fell back to heuristic
+16:14:22.685 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 0 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.828 s -- in com.repoimpact.analysis.ResolutionBenchmarkTest
+[INFO] Running com.repoimpact.analysis.WildcardImportTest
+16:14:24.433 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 12 files: 12 classes, 8 calls resolved by solver, 1 fell back to heuristic
+16:14:24.469 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 12 files: 12 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:24.487 [main] WARN com.repoimpact.analysis.JavaRepoAnalyzer -- analysis warning: Ambiguous type 'Formatter' in com/client/Ambiguous.java: could be com.alpha.Formatter or com.beta.Formatter; no package was assumed
+16:14:24.487 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 1 calls resolved by solver, 0 fell back to heuristic
+16:14:24.531 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 12 files: 12 classes, 8 calls resolved by solver, 1 fell back to heuristic
+16:14:24.564 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 12 files: 12 classes, 8 calls resolved by solver, 1 fell back to heuristic
+16:14:24.584 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 12 files: 12 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:24.612 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 12 files: 12 classes, 8 calls resolved by solver, 1 fell back to heuristic
+16:14:24.623 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 12 files: 12 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:24.646 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 12 files: 12 classes, 8 calls resolved by solver, 1 fell back to heuristic
+16:14:24.656 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 12 files: 12 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:24.697 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 12 files: 12 classes, 8 calls resolved by solver, 1 fell back to heuristic
+16:14:24.716 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 12 files: 12 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:14:24.758 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 12 files: 12 classes, 8 calls resolved by solver, 1 fell back to heuristic
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.418 s -- in com.repoimpact.analysis.WildcardImportTest
+[INFO] Running com.repoimpact.eval.EvaluationDatasetsTest
+16:14:24.805 [main] INFO com.repoimpact.eval.EvaluationRunner -- scenario change-rename-move
+16:14:24.837 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:14:29.021 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:14:29.045 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:14:30.036 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 15 calls resolved by solver, 0 fell back to heuristic
+16:14:30.491 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 7 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:30.855 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 6 files: 7 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:14:31.258 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 31 calls resolved by solver, 2 fell back to heuristic
+16:14:31.646 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 5 classes, 5 calls resolved by solver, 1 fell back to heuristic
+16:14:32.010 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 11 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:14:32.343 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 9 classes, 7 calls resolved by solver, 0 fell back to heuristic
+16:14:32.676 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:32.998 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 10 classes, 11 calls resolved by solver, 0 fell back to heuristic
+16:14:33.326 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 8 classes, 4 calls resolved by solver, 0 fell back to heuristic
+16:14:33.673 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 2 calls resolved by solver, 3 fell back to heuristic
+16:14:34.054 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 17 files: 17 classes, 23 calls resolved by solver, 0 fell back to heuristic
+16:14:34.408 [main] INFO com.repoimpact.eval.EvaluationRunner -- scenario contexts-lambdas
+16:14:34.422 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 7 classes, 13 calls resolved by solver, 0 fell back to heuristic
+16:14:34.744 [main] INFO com.repoimpact.eval.EvaluationRunner -- scenario generics-overloads
+16:14:34.779 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 31 calls resolved by solver, 2 fell back to heuristic
+16:14:35.105 [main] INFO com.repoimpact.eval.EvaluationRunner -- scenario inheritance-dispatch
+16:14:35.120 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 15 calls resolved by solver, 0 fell back to heuristic
+16:14:35.465 [main] INFO com.repoimpact.eval.EvaluationRunner -- scenario packages-nested
+16:14:35.478 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 6 files: 7 classes, 9 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.03 s -- in com.repoimpact.eval.EvaluationDatasetsTest
+[INFO] Running com.repoimpact.exec.AnalysisSupersessionTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.repoimpact.exec.AnalysisSupersessionTest
+[INFO] Running com.repoimpact.exec.AutomaticExecutionRequestTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.203 s -- in com.repoimpact.exec.AutomaticExecutionRequestTest
+[INFO] Running com.repoimpact.exec.DockerCommandBuilderTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in com.repoimpact.exec.DockerCommandBuilderTest
+[INFO] Running com.repoimpact.exec.DockerSandboxTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.645 s -- in com.repoimpact.exec.DockerSandboxTest
+[INFO] Running com.repoimpact.exec.ExecutionClassifierTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.repoimpact.exec.ExecutionClassifierTest
+[INFO] Running com.repoimpact.exec.ExecutionEligibilityTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.repoimpact.exec.ExecutionEligibilityTest
+[INFO] Running com.repoimpact.exec.ExecutionForkPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.repoimpact.exec.ExecutionForkPolicyTest
+[INFO] Running com.repoimpact.exec.ExecutionPlannerTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in com.repoimpact.exec.ExecutionPlannerTest
+[INFO] Running com.repoimpact.exec.ExecutionSettingsFactoryTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.repoimpact.exec.ExecutionSettingsFactoryTest
+[INFO] Running com.repoimpact.exec.ExecutionSettingsTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.repoimpact.exec.ExecutionSettingsTest
+[INFO] Running com.repoimpact.exec.ExecutionWorkersTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.repoimpact.exec.ExecutionWorkersTest
+[INFO] Running com.repoimpact.exec.PipelineWorkflowTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.153 s -- in com.repoimpact.exec.PipelineWorkflowTest
+[INFO] Running com.repoimpact.exec.ReconciliationWorkflowTest
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.205 s -- in com.repoimpact.exec.ReconciliationWorkflowTest
+[INFO] Running com.repoimpact.exec.RedactorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.repoimpact.exec.RedactorTest
+[INFO] Running com.repoimpact.exec.ResultReconcilerTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.repoimpact.exec.ResultReconcilerTest
+[INFO] Running com.repoimpact.exec.SelectedTestsTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.repoimpact.exec.SelectedTestsTest
+[INFO] Running com.repoimpact.exec.SourceForkGuardTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.repoimpact.exec.SourceForkGuardTest
+[INFO] Running com.repoimpact.exec.SurefireReportParserTest
+[Fatal Error] :1:31: DOCTYPE is disallowed when the feature "http://apache.org/xml/features/disallow-doctype-decl" set to true.
+[Fatal Error] :1:46: XML document structures must start and end within the same entity.
+[Fatal Error] :1:31: DOCTYPE is disallowed when the feature "http://apache.org/xml/features/disallow-doctype-decl" set to true.
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.098 s -- in com.repoimpact.exec.SurefireReportParserTest
+[INFO] Running com.repoimpact.exec.TestExecutionRunnerTest
+Dec 18, 2026 4:14:38 PM com.repoimpact.exec.TestExecutionRunner notifyFinished
+WARNING: An after-run hook of test execution 1 failed: IllegalStateException
+Dec 18, 2026 4:14:38 PM com.repoimpact.exec.TestExecutionRunner recoverStale
+WARNING: Could not remove leftover sandbox containers: IllegalStateException
+Dec 18, 2026 4:14:38 PM com.repoimpact.exec.TestExecutionRunner complete
+SEVERE: Could not store the end of test execution 1: IllegalStateException
+[INFO] Tests run: 40, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.270 s -- in com.repoimpact.exec.TestExecutionRunnerTest
+[INFO] Running com.repoimpact.exec.TreeZipperTest
+[WARNING] Tests run: 5, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.069 s -- in com.repoimpact.exec.TreeZipperTest
+[INFO] Running com.repoimpact.git.ChangeDetectorTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.91 s -- in com.repoimpact.git.ChangeDetectorTest
+[INFO] Running com.repoimpact.git.GitDiffReaderTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.repoimpact.git.GitDiffReaderTest
+[INFO] Running com.repoimpact.git.MethodChangeClassifierTest
+16:15:24.796 [main] WARN com.repoimpact.git.MethodChangeClassifier -- Could not read new version of Pricing.java: (line 1,col 35) Parse error. Found "{", expected one of  ")" "@" "abstract" "boolean" "byte" "char" "default" "double" "enum" "exports" "final" "float" "int" "long" "module" "native" "non-sealed" "open" "opens" "permits" "private" "protected" "provides" "public" "record" "requires" "sealed" "short" "static" "strictfp" "synchronized" "to" "transient" "transitive" "uses" "volatile" "when" "with" "yield" <IDENTIFIER>
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 42.28 s -- in com.repoimpact.git.MethodChangeClassifierTest
+[INFO] Running com.repoimpact.git.MethodMoveTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.32 s -- in com.repoimpact.git.MethodMoveTest
+[INFO] Running com.repoimpact.github.PendingRunDispatcherTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.repoimpact.github.PendingRunDispatcherTest
+[INFO] Running com.repoimpact.github.PullRequestReportTest
+16:15:51.089 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:15:51.098 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:15:54.374 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:15:54.384 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:16:00.583 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:16:00.590 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:16:05.042 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:16:05.047 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:16:09.102 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:16:09.119 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:16:12.153 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:16:12.163 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.96 s -- in com.repoimpact.github.PullRequestReportTest
+[INFO] Running com.repoimpact.github.PullRequestSourceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.repoimpact.github.PullRequestSourceTest
+[INFO] Running com.repoimpact.github.RepositoryManagerTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 169.8 s -- in com.repoimpact.github.RepositoryManagerTest
+[INFO] Running com.repoimpact.github.SourceHeadResolverTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.repoimpact.github.SourceHeadResolverTest
+[INFO] Running com.repoimpact.github.TestImpactPipelineTest
+16:19:06.306 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 0 fell back to heuristic
+16:19:06.340 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 0 fell back to heuristic
+16:19:06.501 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 0 fell back to heuristic
+16:19:08.441 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 0 fell back to heuristic
+16:19:12.522 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 0 fell back to heuristic
+16:19:12.545 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 0 fell back to heuristic
+16:19:15.982 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 0 fell back to heuristic
+16:19:16.030 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 0 fell back to heuristic
+16:19:16.239 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 0 fell back to heuristic
+16:19:20.395 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 0 fell back to heuristic
+16:19:20.423 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 0 fell back to heuristic
+16:19:21.768 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 5 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.48 s -- in com.repoimpact.github.TestImpactPipelineTest
+[INFO] Running com.repoimpact.github.WebhookEventIdempotencyTest
+Run 1 was not changed: ANALYSIS run 1 cannot change from INTERRUPTED to RUNNING
+Run 1 was not changed: ANALYSIS run 1 cannot change from COMPLETED to RUNNING
+Run 1 was not changed: ANALYSIS run 1 cannot change from CANCELLED to RUNNING
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.repoimpact.github.WebhookEventIdempotencyTest
+[INFO] Running com.repoimpact.github.WebhookInterruptedRetryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.repoimpact.github.WebhookInterruptedRetryTest
+[INFO] Running com.repoimpact.github.WebhookPayloadParserSourceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.repoimpact.github.WebhookPayloadParserSourceTest
+[INFO] Running com.repoimpact.github.WebhookPayloadParserTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.repoimpact.github.WebhookPayloadParserTest
+[INFO] Running com.repoimpact.github.WebhookServiceSourceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in com.repoimpact.github.WebhookServiceSourceTest
+[INFO] Running com.repoimpact.github.WebhookServiceTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in com.repoimpact.github.WebhookServiceTest
+[INFO] Running com.repoimpact.github.WebhookSignatureTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.repoimpact.github.WebhookSignatureTest
+[INFO] Running com.repoimpact.graph.GraphComparisonServiceTest
+16:19:22.725 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 0 files: 0 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:19:22.727 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 1 files: 1 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:19:22.738 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 1 calls resolved by solver, 0 fell back to heuristic
+16:19:22.741 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 1 calls resolved by solver, 0 fell back to heuristic
+16:19:22.747 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 1 files: 1 classes, 1 calls resolved by solver, 0 fell back to heuristic
+16:19:22.750 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 1 files: 1 classes, 1 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.repoimpact.graph.GraphComparisonServiceTest
+[INFO] Running com.repoimpact.impact.CommitImpactServiceTest
+16:19:24.854 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 1 calls resolved by solver, 0 fell back to heuristic
+16:19:24.863 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 1 calls resolved by solver, 0 fell back to heuristic
+16:19:27.068 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 4 calls resolved by solver, 0 fell back to heuristic
+16:19:27.096 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 5 files: 5 classes, 4 calls resolved by solver, 1 fell back to heuristic
+16:19:29.390 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:19:29.403 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 2 calls resolved by solver, 1 fell back to heuristic
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.678 s -- in com.repoimpact.impact.CommitImpactServiceTest
+[INFO] Running com.repoimpact.impact.ImpactAnalyzerTest
+16:19:29.483 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 10 files: 10 classes, 7 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s -- in com.repoimpact.impact.ImpactAnalyzerTest
+[INFO] Running com.repoimpact.pr.GitHubApiClientTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.286 s -- in com.repoimpact.pr.GitHubApiClientTest
+[INFO] Running com.repoimpact.pr.InMemoryPrCommentStoreTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.repoimpact.pr.InMemoryPrCommentStoreTest
+[INFO] Running com.repoimpact.pr.JdbcPrCommentStoreTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.845 s -- in com.repoimpact.pr.JdbcPrCommentStoreTest
+[INFO] Running com.repoimpact.pr.PrCommentDeclineReasonsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.repoimpact.pr.PrCommentDeclineReasonsTest
+[INFO] Running com.repoimpact.pr.PrCommentGapTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.repoimpact.pr.PrCommentGapTest
+[INFO] Running com.repoimpact.pr.PrCommentRendererTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.repoimpact.pr.PrCommentRendererTest
+[INFO] Running com.repoimpact.pr.PrCommentServiceTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.837 s -- in com.repoimpact.pr.PrCommentServiceTest
+[INFO] Running com.repoimpact.security.AnalysisAccessTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in com.repoimpact.security.AnalysisAccessTest
+[INFO] Running com.repoimpact.security.ForkWebhookSecurityTest
+16:19:36.127 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+WARNING: A Java agent has been loaded dynamically (C:\Users\Asus\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+16:19:37.066 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:37.066 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:37.068 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 2 ms
+16:19:37.349 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:37.374 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:37.374 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:37.374 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:37.465 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:37.487 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:37.487 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:37.487 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:37.554 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:37.577 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:37.577 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:37.577 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.943 s -- in com.repoimpact.security.ForkWebhookSecurityTest
+[INFO] Running com.repoimpact.security.PrCommentSecurityTest
+16:19:37.676 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:37.738 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:37.738 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:37.738 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:37.804 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:37.825 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:37.825 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:37.826 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:19:37.899 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:37.920 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:37.920 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:37.921 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:19:38.508 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:38.529 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:38.529 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:38.529 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:38.975 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:38.997 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:38.997 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:38.998 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:19:39.330 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:39.347 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:39.348 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:39.348 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.160 s -- in com.repoimpact.security.PrCommentSecurityTest
+[INFO] Running com.repoimpact.security.SecurityConfigTest
+16:19:39.842 [main] WARN com.repoimpact.security.SecurityConfig -- No accounts are configured (repoimpact.security.users): every protected endpoint will answer 401. Set REPOIMPACT_ADMIN_USERNAME and REPOIMPACT_ADMIN_PASSWORD_HASH.
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.189 s -- in com.repoimpact.security.SecurityConfigTest
+[INFO] Running com.repoimpact.security.SecurityIntegrationTest
+16:19:40.002 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:40.028 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:40.028 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:40.029 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:40.088 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:40.107 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:40.107 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:40.108 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:40.429 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:40.446 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:40.446 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:40.447 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:19:40.799 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:40.825 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:40.825 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:40.826 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:19:41.152 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:41.177 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:41.177 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:41.177 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:41.280 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:41.302 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:41.302 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:41.302 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:41.418 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:41.437 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:41.437 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:41.437 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:41.512 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:41.531 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:41.531 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:41.532 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:19:41.611 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:41.626 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:41.626 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:41.626 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:41.814 [main] ERROR com.repoimpact.web.ApiExceptionHandler -- Unhandled error
+java.lang.IllegalStateException: secret-internal-detail jdbc:mysql://db/internal
+	at com.repoimpact.security.SecurityIntegrationTest$BoomController.boom(SecurityIntegrationTest.java:143)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at com.repoimpact.security.SecurityConfig$CsrfCookieFilter.doFilterInternal(SecurityConfig.java:158)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.www.BasicAuthenticationFilter.doFilterInternal(BasicAuthenticationFilter.java:213)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.csrf.CsrfFilter.doFilterInternal(CsrfFilter.java:117)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurer$DelegateFilter.doFilter(SecurityMockMvcConfigurer.java:132)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at com.repoimpact.security.SecurityIntegrationTest.unexpectedFailureIsA500WithoutDetails(SecurityIntegrationTest.java:401)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+16:19:41.886 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:41.916 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:41.916 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:41.916 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:42.430 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:42.453 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:42.453 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:42.453 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:42.697 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:42.751 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:42.751 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:42.752 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:19:43.475 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:43.491 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:43.491 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:43.491 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:43.771 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:43.802 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:43.802 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:43.803 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:19:44.065 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:44.081 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:44.081 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:44.081 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:44.122 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:44.136 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:44.136 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:44.137 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:19:44.373 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:44.391 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:44.391 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:44.391 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:44.647 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:44.662 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:44.662 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:44.662 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:44.727 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:44.749 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:44.749 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:44.749 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:45.017 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:45.031 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:45.031 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:45.032 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:45.074 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:45.089 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:45.089 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:45.089 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:45.141 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:45.164 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:45.164 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:45.164 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:45.599 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:45.615 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:45.615 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:45.615 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:45.759 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:45.783 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:45.783 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:45.783 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:46.017 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:46.034 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:46.034 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:46.034 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:46.252 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:46.267 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:46.267 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:46.267 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:46.623 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:46.639 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:46.639 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:46.639 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:46.968 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:46.990 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:46.990 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:46.990 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:47.055 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:47.068 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:47.068 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:47.068 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.319 s -- in com.repoimpact.security.SecurityIntegrationTest
+[INFO] Running com.repoimpact.security.TestExecutionSecurityTest
+16:19:47.347 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:47.378 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:47.379 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:47.379 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:47.433 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:47.470 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:47.470 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:47.470 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:47.759 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:47.774 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:47.774 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:47.775 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:19:47.835 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:47.849 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:47.849 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:47.849 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:48.078 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:48.090 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:48.091 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:48.091 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:48.511 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:48.523 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:48.523 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:48.523 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:48.871 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:48.884 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:48.884 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:48.884 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:49.300 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:49.313 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:49.313 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:49.314 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:19:49.787 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:49.800 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:49.800 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:49.800 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:19:50.153 [main] INFO org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer -- Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+16:19:50.177 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:19:50.177 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:19:50.177 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.197 s -- in com.repoimpact.security.TestExecutionSecurityTest
+[INFO] Running com.repoimpact.store.InMemoryAnalysisStoreTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.repoimpact.store.InMemoryAnalysisStoreTest
+[INFO] Running com.repoimpact.store.InMemoryEventTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.repoimpact.store.InMemoryEventTest
+[INFO] Running com.repoimpact.store.InMemoryInterruptTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.repoimpact.store.InMemoryInterruptTest
+[INFO] Running com.repoimpact.store.InMemoryLifecycleTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.263 s -- in com.repoimpact.store.InMemoryLifecycleTest
+[INFO] Running com.repoimpact.store.InMemoryPendingRunsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.repoimpact.store.InMemoryPendingRunsTest
+[INFO] Running com.repoimpact.store.InMemorySourceStoreTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.repoimpact.store.InMemorySourceStoreTest
+[INFO] Running com.repoimpact.store.InMemoryTestExecutionStoreTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.repoimpact.store.InMemoryTestExecutionStoreTest
+[INFO] Running com.repoimpact.store.InMemoryTestImpactStoreTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.repoimpact.store.InMemoryTestImpactStoreTest
+[INFO] Running com.repoimpact.store.JdbcAnalysisStoreTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.318 s -- in com.repoimpact.store.JdbcAnalysisStoreTest
+[INFO] Running com.repoimpact.store.JdbcEventTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.253 s -- in com.repoimpact.store.JdbcEventTest
+[INFO] Running com.repoimpact.store.JdbcInterruptTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.105 s -- in com.repoimpact.store.JdbcInterruptTest
+[INFO] Running com.repoimpact.store.JdbcLifecycleTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.320 s -- in com.repoimpact.store.JdbcLifecycleTest
+[INFO] Running com.repoimpact.store.JdbcPendingRunsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in com.repoimpact.store.JdbcPendingRunsTest
+[INFO] Running com.repoimpact.store.JdbcSourceStoreTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.repoimpact.store.JdbcSourceStoreTest
+[INFO] Running com.repoimpact.store.JdbcTestExecutionStoreTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.136 s -- in com.repoimpact.store.JdbcTestExecutionStoreTest
+[INFO] Running com.repoimpact.store.JdbcTestImpactStoreTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.repoimpact.store.JdbcTestImpactStoreTest
+[INFO] Running com.repoimpact.store.TransitionsTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.repoimpact.store.TransitionsTest
+[INFO] Running com.repoimpact.tia.eval.TiaEvaluationTest
+16:19:52.852 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 11 classes, 22 calls resolved by solver, 0 fell back to heuristic
+16:20:28.796 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 11 classes, 22 calls resolved by solver, 0 fell back to heuristic
+16:20:28.880 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 11 classes, 22 calls resolved by solver, 0 fell back to heuristic
+16:20:28.924 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 11 classes, 22 calls resolved by solver, 0 fell back to heuristic
+16:20:28.963 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 11 classes, 22 calls resolved by solver, 0 fell back to heuristic
+16:20:29.002 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 11 files: 11 classes, 22 calls resolved by solver, 0 fell back to heuristic
+16:20:29.614 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 10 files: 10 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:20:53.580 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 10 files: 10 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:20:53.645 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 10 files: 10 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:20:53.713 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 10 files: 10 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:20:53.759 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 10 files: 10 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:20:53.789 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 10 files: 10 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:20:54.497 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:21:13.813 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:21:13.860 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:21:13.915 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:21:13.967 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:21:14.728 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:21:39.587 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:21:39.624 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:21:39.652 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:21:39.685 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 14 calls resolved by solver, 0 fell back to heuristic
+16:21:39.724 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 9 files: 10 classes, 14 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 107.7 s -- in com.repoimpact.tia.eval.TiaEvaluationTest
+[INFO] Running com.repoimpact.tia.TestConfidenceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.repoimpact.tia.TestConfidenceTest
+[INFO] Running com.repoimpact.tia.TestDiscoveryTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in com.repoimpact.tia.TestDiscoveryTest
+[INFO] Running com.repoimpact.tia.TestImpactEngineTest
+16:21:39.903 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 8 files: 8 classes, 10 calls resolved by solver, 0 fell back to heuristic
+16:21:39.972 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 8 files: 8 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:21:40.007 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 3 classes, 1 calls resolved by solver, 0 fell back to heuristic
+16:21:40.028 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:21:40.036 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 2 calls resolved by solver, 0 fell back to heuristic
+16:21:40.052 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:21:40.092 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 8 files: 8 classes, 9 calls resolved by solver, 0 fell back to heuristic
+16:21:40.153 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:21:40.234 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 8 files: 8 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:21:40.301 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:21:40.340 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 3 files: 3 classes, 1 calls resolved by solver, 0 fell back to heuristic
+16:21:40.393 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:21:40.438 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:21:40.510 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 8 files: 8 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:21:40.571 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:21:40.605 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:21:40.628 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 1 calls resolved by solver, 0 fell back to heuristic
+16:21:40.654 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 2 files: 2 classes, 0 calls resolved by solver, 0 fell back to heuristic
+16:21:40.694 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 4 files: 4 classes, 3 calls resolved by solver, 0 fell back to heuristic
+16:21:40.751 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:21:40.785 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:21:40.836 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 8 files: 8 classes, 10 calls resolved by solver, 0 fell back to heuristic
+16:21:40.888 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 8 files: 8 classes, 10 calls resolved by solver, 0 fell back to heuristic
+16:21:40.955 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 8 calls resolved by solver, 0 fell back to heuristic
+16:21:40.983 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 1 files: 1 classes, 1 calls resolved by solver, 0 fell back to heuristic
+16:21:41.051 [main] INFO com.repoimpact.analysis.JavaRepoAnalyzer -- analyzed 7 files: 7 classes, 8 calls resolved by solver, 0 fell back to heuristic
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.216 s -- in com.repoimpact.tia.TestImpactEngineTest
+[INFO] Running com.repoimpact.web.GitHubWebhookControllerTest
+16:21:41.124 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.124 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.125 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:21:41.138 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.138 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.139 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:21:41.145 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.145 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.145 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.152 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.152 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.152 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.161 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.161 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.161 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in com.repoimpact.web.GitHubWebhookControllerTest
+[INFO] Running com.repoimpact.web.PrCommentControllerTest
+16:21:41.184 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.184 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.184 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.192 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.192 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.192 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.200 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.200 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.200 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.212 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.212 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.212 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.217 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.218 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.218 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.225 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.225 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.225 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.231 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.231 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.231 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.234 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.235 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.235 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.239 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.239 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.239 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.250 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.250 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.250 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.255 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.255 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.255 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.262 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.263 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.263 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.268 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.268 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.268 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.105 s -- in com.repoimpact.web.PrCommentControllerTest
+[INFO] Running com.repoimpact.web.TestExecutionControllerTest
+16:21:41.277 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.277 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.277 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.284 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.284 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.284 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.294 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.294 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.294 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.300 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.300 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.301 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:21:41.306 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.306 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.306 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.311 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.311 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.311 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.314 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.314 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.314 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.319 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.319 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.319 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.324 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.324 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.324 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.330 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.330 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.331 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.336 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.336 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.336 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.348 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.348 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.348 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.352 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.352 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.352 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.358 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.358 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.358 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.366 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.366 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.366 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.371 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.371 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.371 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.375 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.375 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.376 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.109 s -- in com.repoimpact.web.TestExecutionControllerTest
+[INFO] Running com.repoimpact.web.TestImpactControllerTest
+16:21:41.387 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.387 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.387 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.402 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.402 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.402 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.427 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.427 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.428 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:21:41.437 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.437 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.437 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.445 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.445 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.446 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:21:41.454 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.454 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.455 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:21:41.465 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.465 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.465 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.475 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.476 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.476 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.483 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.483 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.484 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.492 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.492 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.493 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:21:41.502 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.502 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.502 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.510 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.511 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.511 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.518 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.518 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.518 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.524 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.524 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.525 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms
+16:21:41.531 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.531 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.531 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.538 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.538 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.538 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+16:21:41.549 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+16:21:41.549 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+16:21:41.549 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.172 s -- in com.repoimpact.web.TestImpactControllerTest
+[INFO] Running com.repoimpact.web.WorkflowWiringTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.repoimpact.web.WorkflowWiringTest
+[INFO] Running com.repoimpact.workflow.CommentSchedulerTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.repoimpact.workflow.CommentSchedulerTest
+[INFO] Running com.repoimpact.workflow.PipelineCoordinatorTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.repoimpact.workflow.PipelineCoordinatorTest
+[INFO] Running com.repoimpact.workflow.StaleRunRecoveryTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.repoimpact.workflow.StaleRunRecoveryTest
+[INFO] Running com.repoimpact.workflow.StartupReconcilerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.repoimpact.workflow.StartupReconcilerTest
+[INFO] Running com.repoimpact.workflow.WorkflowSettingsTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.repoimpact.workflow.WorkflowSettingsTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 1009, Failures: 0, Errors: 0, Skipped: 1
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ repoimpact ---
+[INFO] Building jar: D:\repo\7.5a\repoimpact\target\repoimpact-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ repoimpact ---
+[INFO] Replacing main artifact D:\repo\7.5a\repoimpact\target\repoimpact-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to D:\repo\7.5a\repoimpact\target\repoimpact-0.1.0-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  07:38 min
+[INFO] Finished at: 2026-12-18T16:21:44+05:30
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,118 @@
+{
+  "name": "contexts-lambdas",
+  "type": "scenario",
+  "groundTruth": "manual: written by hand from the source and cross-checked against the Java compiler (javac)",
+  "description": "Anonymous classes (one nested in another), lambdas, a method reference, field initializers, a static and an instance initializer block, dispatch to anonymous implementations.",
+  "edges": [
+    {
+      "caller": "ctx.Worker#<static-init:1>()",
+      "callee": "ctx.Registry#register(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker#<field:helper>()",
+      "callee": "ctx.Helper#<init>()",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker#<field:name>()",
+      "callee": "ctx.Helper#label()",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker#<instance-init:1>()",
+      "callee": "ctx.Worker#prepare()",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker$<field:task>$Task#run()",
+      "callee": "ctx.Helper#work()",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker$<field:task>$Task#run()",
+      "callee": "ctx.Worker#finish()",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker#<field:supplier>()",
+      "callee": "ctx.Helper#label()",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker#execute()",
+      "callee": "ctx.Worker#finish()",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker#execute()",
+      "callee": "ctx.Task#run()",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker#each(java.util.List)",
+      "callee": "ctx.Worker#record(java.lang.Integer)",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker#nested()",
+      "callee": "ctx.Task#run()",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker$nested$Task#run()",
+      "callee": "ctx.Task#run()",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker$nested$Task$run$Task#run()",
+      "callee": "ctx.Worker#finish()",
+      "kind": "exact"
+    },
+    {
+      "caller": "ctx.Worker#execute()",
+      "callee": "ctx.Worker$<field:task>$Task#run()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "ctx.Worker#execute()",
+      "callee": "ctx.Worker$nested$Task#run()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "ctx.Worker#execute()",
+      "callee": "ctx.Worker$nested$Task$run$Task#run()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "ctx.Worker#nested()",
+      "callee": "ctx.Worker$<field:task>$Task#run()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "ctx.Worker#nested()",
+      "callee": "ctx.Worker$nested$Task#run()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "ctx.Worker#nested()",
+      "callee": "ctx.Worker$nested$Task$run$Task#run()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "ctx.Worker$nested$Task#run()",
+      "callee": "ctx.Worker$<field:task>$Task#run()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "ctx.Worker$nested$Task#run()",
+      "callee": "ctx.Worker$nested$Task#run()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "ctx.Worker$nested$Task#run()",
+      "callee": "ctx.Worker$nested$Task$run$Task#run()",
+      "kind": "dispatch"
+    }
+  ]
+}

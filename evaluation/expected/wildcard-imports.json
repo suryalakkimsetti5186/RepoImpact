@@ -1,0 +1,48 @@
+{
+  "name": "wildcard-imports",
+  "type": "scenario",
+  "groundTruth": "manual: written by hand from the source and cross-checked against the Java compiler (javac)",
+  "description": "Duplicate class names in three packages reached through explicit imports, several on-demand imports, same-package shadowing and static imports. Method ids that mention a type from an on-demand import keep its simple name. An ambiguous on-demand import is not valid Java, so that case is covered by WildcardImportTest instead.",
+  "edges": [
+    {
+      "caller": "com.app.Single#go(Helpers,com.alpha.Formatter)",
+      "callee": "com.alpha.Formatter#format(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.app.Single#viaWildcard(Helpers)",
+      "callee": "com.gamma.Helpers#shout(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.app.OnlyWildcard#go(Formatter)",
+      "callee": "com.app.Formatter#format(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.app.Both#go(Formatter)",
+      "callee": "com.app.Formatter#format(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.app.Explicit#go(com.beta.Formatter)",
+      "callee": "com.beta.Formatter#format(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.app.SamePackage#go(Formatter)",
+      "callee": "com.app.Formatter#format(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.app.Statics#go()",
+      "callee": "com.gamma.Helpers#shout(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.app.Statics#go()",
+      "callee": "com.gamma.Helpers#whisper(java.lang.String)",
+      "kind": "exact"
+    }
+  ]
+}

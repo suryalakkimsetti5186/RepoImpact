@@ -1,0 +1,28 @@
+{
+  "name": "record-compact",
+  "type": "scenario",
+  "groundTruth": "manual: written by hand from the source and cross-checked against the Java compiler (javac)",
+  "description": "A record with a compact constructor that calls methods, an ordinary constructor delegating to it with this(...), and a record without explicit constructors. Needs JavaParser with record support.",
+  "edges": [
+    {
+      "caller": "com.acme.records.User#<init>(java.lang.String,int)",
+      "callee": "com.acme.records.User#validate(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.acme.records.User#<init>(java.lang.String,int)",
+      "callee": "com.acme.records.User#register()",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.acme.records.User#<init>(java.lang.String)",
+      "callee": "com.acme.records.User#<init>(java.lang.String,int)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.acme.records.Factory#make()",
+      "callee": "com.acme.records.User#<init>(java.lang.String,int)",
+      "kind": "exact"
+    }
+  ]
+}

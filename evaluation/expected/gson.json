@@ -1,0 +1,13 @@
+{
+  "name": "gson",
+  "type": "real",
+  "source": "https://github.com/google/gson",
+  "ref": "gson-parent-2.11.0",
+  "groundTruth": "javac: the Java compiler's own resolution of every call (not a hand-written list); see datasets/manifest.json",
+  "categories": [
+    "methodIdentification",
+    "dependencyGraph",
+    "confirmedEdges",
+    "inferredEdges"
+  ]
+}

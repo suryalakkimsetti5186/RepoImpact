@@ -1,0 +1,7 @@
+[
+ {"name":"config-via-db","changes":[{"method":"fx.Config#load()","type":"MODIFIED"}]},
+ {"name":"cache-clear","changes":[{"method":"fx.Cache#clear()","type":"MODIFIED"}]},
+ {"name":"cache-size","changes":[{"method":"fx.Cache#size()","type":"MODIFIED"}]},
+ {"name":"db-query","changes":[{"method":"fx.Db#query(java.lang.String)","type":"MODIFIED"}]},
+ {"name":"audit-log","changes":[{"method":"fx.Audit#log(java.lang.String)","type":"MODIFIED"}]}
+]
