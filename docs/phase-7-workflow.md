@@ -10,10 +10,17 @@ knowing where a pull request's commits come from, and not losing a webhook that 
 | 7.4b | Interruption recovery (RUNNING analyses, test-impact runs), eligibility rules, supersede check before execution | validated on Maven (826 tests) |
 | 7.4c | Pipeline coordinator, comment scheduler, `auto-run-tests` / `auto-comment` / `run-tests-on-push` flags | validated on Maven (884 tests) |
 | 7.4d | Startup reconciler, end-to-end workflow tests, complete workflow documentation | validated on Maven (927 tests) |
+<<<<<<< HEAD
 | 7.5a | Lifecycle rules, workflow history, CANCELLED status, logical event idempotency | validated on Maven (1009 tests) |
 | 7.5b | Leases, heartbeats, atomic claiming, multi-instance-safe recovery, database comment lock | validated on Maven (1128 tests) |
 | 7.5c | Failure classification, bounded retry with backoff | validated on Maven (1257 tests) |
 | 7.5d | Built-in metrics, operational read APIs, cancellation of pending/queued work, hardening | validated on Maven (1349 tests) |
+=======
+| 7.5a | Lifecycle rules, workflow history, CANCELLED status, logical event idempotency | implemented; awaiting Maven validation |
+| 7.5b | Leases, claiming, multi-instance-safe recovery | planned |
+| 7.5c | Failure classification, bounded retry with backoff | planned |
+| 7.5d | Metrics, operational APIs, cancellation endpoint, end-to-end tests | planned |
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 
 ## Verification status
 
@@ -288,6 +295,7 @@ rule and became `differentDeliveriesForDifferentCommitsAreSeparateRuns` (a new t
 JDBC behaviour was written and compiled but not executed in the development sandbox (no H2 or MySQL there); it is covered by
 `JdbcLifecycleTest` and `JdbcEventTest` on H2 in MySQL mode when Maven runs, and has not been run on MySQL. Concurrent
 acceptance is tested on H2, not on MySQL's InnoDB locking.
+<<<<<<< HEAD
 
 ## Milestone 7.5b: leases, heartbeats, claiming and multi-instance recovery
 
@@ -650,3 +658,5 @@ Spring controllers, `SecurityConfig` rule, MockMvc and security tests and the JD
 Integration testing on real MySQL, Docker, multiple instances and GitHub, and the resulting requirement traceability report,
 are in `docs/phase-7.6-integration.md`. The "Not validated" items above remain unvalidated until that document's
 integration run is executed and its log reviewed.
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768

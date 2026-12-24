@@ -2,8 +2,11 @@ package com.repoimpact.workflow;
 
 import com.repoimpact.pr.GitHubApiException;
 import com.repoimpact.pr.PrCommentService;
+<<<<<<< HEAD
 import com.repoimpact.store.RetryDecision;
 import com.repoimpact.store.RetryKind;
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -94,6 +97,7 @@ public class CommentScheduler implements AutoCloseable {
         }
     }
 
+<<<<<<< HEAD
     private volatile RetryCoordinator retries;
 
     /**
@@ -129,6 +133,16 @@ public class CommentScheduler implements AutoCloseable {
                 note = ", " + decision.summary();
             }
             log.accept("Comment for analysis " + analysisId + " failed (" + e.getClass().getSimpleName() + note + ")");
+=======
+    private void publish(long analysisId) {
+        waiting.remove(analysisId); // later changes queue a new publish instead of being lost
+        try {
+            publisher.publish(analysisId);
+        } catch (GitHubApiException e) {
+            log.accept("Comment for analysis " + analysisId + " failed (" + e.kind() + ")");
+        } catch (RuntimeException e) {
+            log.accept("Comment for analysis " + analysisId + " failed (" + e.getClass().getSimpleName() + ")");
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         }
     }
 

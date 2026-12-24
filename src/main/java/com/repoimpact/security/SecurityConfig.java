@@ -133,7 +133,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/webhooks/github").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                         .requestMatchers("/error").permitAll()
+<<<<<<< HEAD
                         .requestMatchers(HttpMethod.GET, "/api/ops/**").hasRole("ADMIN")
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
                         .requestMatchers(HttpMethod.GET, "/api/analyses", "/api/analyses/**").hasAnyRole("ADMIN", "USER")
                         .requestMatchers(HttpMethod.POST, "/api/analyses/**").hasRole("ADMIN")
                         .anyRequest().denyAll());

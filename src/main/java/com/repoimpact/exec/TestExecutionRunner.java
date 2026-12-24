@@ -1,18 +1,24 @@
 package com.repoimpact.exec;
 
 import com.repoimpact.git.Git;
+<<<<<<< HEAD
 import com.repoimpact.metrics.Metrics;
 import com.repoimpact.metrics.MetricsRegistry;
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 import com.repoimpact.github.RepositoryManager;
 import com.repoimpact.github.WebhookEvent;
 import com.repoimpact.store.AnalysisStore;
 import com.repoimpact.store.EnqueueResult;
 import com.repoimpact.store.ExecutionFinish;
+<<<<<<< HEAD
 import com.repoimpact.store.LeaseKeys;
 import com.repoimpact.store.LeaseLostException;
 import com.repoimpact.store.RetryKind;
 import com.repoimpact.workflow.LeaseKeeper;
 import com.repoimpact.workflow.RetryCoordinator;
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 import com.repoimpact.store.NewExecutionRun;
 import com.repoimpact.store.RunRecord;
 import com.repoimpact.store.RunStatus;
@@ -137,6 +143,7 @@ public class TestExecutionRunner {
         } : hook;
     }
 
+<<<<<<< HEAD
     private volatile LeaseKeeper leases;
     private volatile RetryCoordinator retries;
 
@@ -178,6 +185,8 @@ public class TestExecutionRunner {
         this.leases = leases;
     }
 
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     private void notifyFinished(long runId) {
         try {
             store.find(runId).filter(r -> !r.status().isActive()).ifPresent(onFinished);
@@ -299,6 +308,7 @@ public class TestExecutionRunner {
             return new Requested(Start.EXISTING, queued.run(), "A test execution of this analysis is already in progress");
         }
         TestExecutionRun created = queued.run();
+<<<<<<< HEAD
         LeaseKeeper.Held held = null;
         LeaseKeeper keeper = leases;
         if (keeper != null) {
@@ -324,6 +334,12 @@ public class TestExecutionRunner {
             if (held != null) {
                 held.close();
             }
+=======
+        try {
+            executor.execute(() -> execute(created, run, selected));
+        } catch (RejectedExecutionException e) {
+            permits.release();
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             store.finish(created.id(), ExecutionFinish.withoutResults(ExecutionStatus.FAILED,
                     "EXECUTOR_REJECTED: the execution queue refused the run", null, selected.size(), 0, null, null),
                     notRun(selected));
@@ -345,18 +361,30 @@ public class TestExecutionRunner {
 
     // ------------------------------------------------------------------ execution (runs on the executor)
 
+<<<<<<< HEAD
     private void execute(TestExecutionRun queued, RunRecord analysis, List<SelectedTest> selected, LeaseKeeper.Held held) {
+=======
+    private void execute(TestExecutionRun queued, RunRecord analysis, List<SelectedTest> selected) {
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         long id = queued.id();
         long startedAt = System.nanoTime();
         Path tree = null;
         boolean finished = false;
         try {
+<<<<<<< HEAD
             if (!(held == null ? store.markRunning(id) : store.markRunning(id, held.lease()))) {
+=======
+            if (!store.markRunning(id)) {
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
                 finished = true; // already ended by someone else (startup recovery): leave it alone
                 return;
             }
             if (superseded(analysis)) {
+<<<<<<< HEAD
                 finished = declineSuperseded(id, selected, startedAt, held);
+=======
+                finished = declineSuperseded(id, selected, startedAt);
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
                 return;
             }
             Engine e = engine.get();
@@ -366,16 +394,25 @@ public class TestExecutionRunner {
             ExecutionPlan plan = e.planner().plan(tree, selected);
             if (!plan.ready()) {
                 finished = complete(id, ExecutionFinish.withoutResults(plan.status(), redactor.redact(plan.reason()),
+<<<<<<< HEAD
                         plan.buildTool().name(), selected.size(), millis(startedAt), null, null), notRun(selected), held);
                 return;
             }
             if (superseded(analysis)) { // the last moment before the container starts
                 finished = declineSuperseded(id, selected, startedAt, held);
+=======
+                        plan.buildTool().name(), selected.size(), millis(startedAt), null, null), notRun(selected));
+                return;
+            }
+            if (superseded(analysis)) { // the last moment before the container starts
+                finished = declineSuperseded(id, selected, startedAt);
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
                 return;
             }
             SandboxResult sandbox = e.sandbox().run(new SandboxRequest(id, SandboxRequest.newContainerName(id), tree,
                     plan.arguments()));
             Concluded c = conclude(sandbox, plan, selected, millis(startedAt));
+<<<<<<< HEAD
             finished = complete(id, c.finish(), c.rows(), held);
         } catch (Exception | StackOverflowError ex) {
             finished = complete(id, ExecutionFinish.withoutResults(ExecutionStatus.FAILED,
@@ -386,13 +423,27 @@ public class TestExecutionRunner {
             if (!finished) {
                 complete(id, ExecutionFinish.withoutResults(ExecutionStatus.FAILED, "INTERNAL_ERROR: the run was aborted",
                         null, selected.size(), millis(startedAt), null, null), notRun(selected), held);
+=======
+            finished = complete(id, c.finish(), c.rows());
+        } catch (Exception | StackOverflowError ex) {
+            finished = complete(id, ExecutionFinish.withoutResults(ExecutionStatus.FAILED,
+                    "INTERNAL_ERROR: " + ex.getClass().getSimpleName(), null, selected.size(), millis(startedAt), null,
+                    cap(redactor.redact(ex.getMessage()))), notRun(selected));
+        } finally {
+            if (!finished) {
+                complete(id, ExecutionFinish.withoutResults(ExecutionStatus.FAILED, "INTERNAL_ERROR: the run was aborted",
+                        null, selected.size(), millis(startedAt), null, null), notRun(selected));
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             }
             if (tree != null) {
                 deleteQuietly(tree);
             }
+<<<<<<< HEAD
             if (held != null) {
                 held.close();
             }
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             permits.release();
         }
     }
@@ -405,10 +456,17 @@ public class TestExecutionRunner {
         }
     }
 
+<<<<<<< HEAD
     private boolean declineSuperseded(long id, List<SelectedTest> selected, long startedAt, LeaseKeeper.Held held) {
         return complete(id, ExecutionFinish.withoutResults(ExecutionStatus.NOT_EXECUTED,
                 ExecutionEligibility.SUPERSEDED_BY_NEWER_ANALYSIS + ": a newer analysis of this pull request exists, so "
                         + "these tests were not run", null, selected.size(), millis(startedAt), null, null), notRun(selected), held);
+=======
+    private boolean declineSuperseded(long id, List<SelectedTest> selected, long startedAt) {
+        return complete(id, ExecutionFinish.withoutResults(ExecutionStatus.NOT_EXECUTED,
+                ExecutionEligibility.SUPERSEDED_BY_NEWER_ANALYSIS + ": a newer analysis of this pull request exists, so "
+                        + "these tests were not run", null, selected.size(), millis(startedAt), null, null), notRun(selected));
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     }
 
     private record Concluded(ExecutionFinish finish, List<TestExecutionResult> rows) {
@@ -459,6 +517,7 @@ public class TestExecutionRunner {
     }
 
     /** Stores the end of a run; a failing store gets one more, smaller attempt. True when something was stored or the run was already final. */
+<<<<<<< HEAD
     private boolean complete(long id, ExecutionFinish finish, List<TestExecutionResult> rows, LeaseKeeper.Held held) {
         try {
             storeFinish(id, finish, rows, held);
@@ -466,16 +525,30 @@ public class TestExecutionRunner {
             return true;
         } catch (LeaseLostException lost) {
             return discarded(id);
+=======
+    private boolean complete(long id, ExecutionFinish finish, List<TestExecutionResult> rows) {
+        try {
+            store.finish(id, finish, rows);
+            notifyFinished(id);
+            return true;
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         } catch (RuntimeException first) {
             LOG.log(System.Logger.Level.ERROR, "Could not store the end of test execution {0}: {1}", id,
                     first.getClass().getSimpleName());
             try {
+<<<<<<< HEAD
                 storeFinish(id, ExecutionFinish.withoutResults(ExecutionStatus.FAILED, "INTERNAL_ERROR: results could not be stored",
                         finish.buildTool(), finish.selected(), finish.durationMillis(), null, null), List.of(), held);
                 notifyFinished(id);
                 return true;
             } catch (LeaseLostException lost) {
                 return discarded(id);
+=======
+                store.finish(id, ExecutionFinish.withoutResults(ExecutionStatus.FAILED, "INTERNAL_ERROR: results could not be stored",
+                        finish.buildTool(), finish.selected(), finish.durationMillis(), null, null), List.of());
+                notifyFinished(id);
+                return true;
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             } catch (RuntimeException second) {
                 LOG.log(System.Logger.Level.ERROR, "Test execution {0} stays active until the next start-up recovery", id);
                 return true; // nothing more can be done here; recovery marks it INTERRUPTED
@@ -483,6 +556,7 @@ public class TestExecutionRunner {
         }
     }
 
+<<<<<<< HEAD
     private void storeFinish(long id, ExecutionFinish finish, List<TestExecutionResult> rows, LeaseKeeper.Held held) {
         if (held == null) {
             store.finish(id, finish, rows);
@@ -498,6 +572,8 @@ public class TestExecutionRunner {
         return true;
     }
 
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     // ------------------------------------------------------------------ start-up recovery
 
     /**
@@ -526,6 +602,7 @@ public class TestExecutionRunner {
         return interrupted;
     }
 
+<<<<<<< HEAD
     /**
      * Removes the containers one run left behind (used by lease recovery, which settles runs one at a time and must not
      * touch other instances' containers). Best effort; never throws.
@@ -542,6 +619,8 @@ public class TestExecutionRunner {
         }
     }
 
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     // ------------------------------------------------------------------ helpers
 
     private static List<String> ids(List<SelectedTest> selected) {

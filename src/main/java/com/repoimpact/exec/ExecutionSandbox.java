@@ -18,6 +18,7 @@ public interface ExecutionSandbox {
     default int removeLeftovers() {
         return 0;
     }
+<<<<<<< HEAD
 
     /**
      * Removes the containers of one run only. Used when other instances may be running their own containers, where
@@ -28,4 +29,6 @@ public interface ExecutionSandbox {
     default int removeLeftovers(long runId) {
         return 0;
     }
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 }

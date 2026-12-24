@@ -40,8 +40,12 @@ public class WorkflowWiring {
 
     @Bean
     public CommentScheduler commentScheduler(WorkflowSettings settings, PrCommentService comments,
+<<<<<<< HEAD
                                              @Value("${repoimpact.comment-queue-capacity:50}") int queueCapacity,
                                              org.springframework.beans.factory.ObjectProvider<com.repoimpact.workflow.RetryCoordinator> retries) {
+=======
+                                             @Value("${repoimpact.comment-queue-capacity:50}") int queueCapacity) {
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         if (settings.autoComment() && !comments.enabled()) {
             System.err.println("repoimpact.auto-comment is on but repoimpact.github.comments.enabled is off: "
                     + "no comments will be published");
@@ -57,9 +61,13 @@ public class WorkflowWiring {
                 return comments.publish(analysisId);
             }
         };
+<<<<<<< HEAD
         CommentScheduler scheduler = CommentScheduler.withOwnWorker(publisher, settings.autoComment(), queueCapacity, System.err::println);
         scheduler.setRetries(retries.getIfAvailable());
         return scheduler;
+=======
+        return CommentScheduler.withOwnWorker(publisher, settings.autoComment(), queueCapacity, System.err::println);
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     }
 
     @Bean

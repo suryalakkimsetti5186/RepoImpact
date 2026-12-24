@@ -129,7 +129,11 @@ public class JdbcAnalysisStore implements AnalysisStore {
             if (current.isEmpty() || (current.get() != RunStatus.FAILED && current.get() != RunStatus.INTERRUPTED)) {
                 return false;
             }
+<<<<<<< HEAD
             move(c, runId, null, RunStatus.PENDING, "requeued", "error_message = NULL, started_at = NULL, finished_at = NULL");
+=======
+            move(c, runId, RunStatus.PENDING, "requeued", "error_message = NULL, started_at = NULL, finished_at = NULL");
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             return true;
         });
     }
@@ -143,7 +147,11 @@ public class JdbcAnalysisStore implements AnalysisStore {
             if (current.isEmpty() || current.get() != RunStatus.PENDING) {
                 return false;
             }
+<<<<<<< HEAD
             move(c, runId, null, RunStatus.CANCELLED, message, "error_message = ?, finished_at = ?", stored,
+=======
+            move(c, runId, RunStatus.CANCELLED, message, "error_message = ?, finished_at = ?", stored,
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
                     Timestamp.from(clock.instant()));
             return true;
         });
@@ -151,6 +159,7 @@ public class JdbcAnalysisStore implements AnalysisStore {
 
     @Override
     public void markRunning(long runId) {
+<<<<<<< HEAD
         markRunning(runId, null);
     }
 
@@ -158,6 +167,10 @@ public class JdbcAnalysisStore implements AnalysisStore {
     public void markRunning(long runId, Lease lease) {
         inTransaction("Could not start run " + runId, c -> {
             move(c, runId, lease, RunStatus.RUNNING, null, "started_at = ?", Timestamp.from(clock.instant()));
+=======
+        inTransaction("Could not start run " + runId, c -> {
+            move(c, runId, RunStatus.RUNNING, null, "started_at = ?", Timestamp.from(clock.instant()));
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             return null;
         });
     }
@@ -169,6 +182,7 @@ public class JdbcAnalysisStore implements AnalysisStore {
 
     @Override
     public void complete(long runId, CommitImpact impact) {
+<<<<<<< HEAD
         complete(runId, impact, null);
     }
 
@@ -177,6 +191,11 @@ public class JdbcAnalysisStore implements AnalysisStore {
         inTransaction("Could not store the report of run " + runId, c -> {
             // The status change comes first: a run that may not be completed (cancelled, interrupted) keeps its old report.
             move(c, runId, lease, RunStatus.COMPLETED, null, "error_message = NULL, changed_files = ?, changed_methods = ?, "
+=======
+        inTransaction("Could not store the report of run " + runId, c -> {
+            // The status change comes first: a run that may not be completed (cancelled, interrupted) keeps its old report.
+            move(c, runId, RunStatus.COMPLETED, null, "error_message = NULL, changed_files = ?, changed_methods = ?, "
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
                             + "affected_methods = ?, warnings = ?, finished_at = ?",
                     impact.changes().changedFiles().size(), impact.changes().methods().size(), impact.impacted().size(),
                     String.join("\n", impact.changes().warnings()), Timestamp.from(clock.instant()));
@@ -190,6 +209,7 @@ public class JdbcAnalysisStore implements AnalysisStore {
 
     @Override
     public void fail(long runId, String message) {
+<<<<<<< HEAD
         fail(runId, message, null);
     }
 
@@ -198,6 +218,11 @@ public class JdbcAnalysisStore implements AnalysisStore {
         String shortened = message == null ? "unknown error" : message.length() > 4000 ? message.substring(0, 4000) : message;
         inTransaction("Could not record the failure of run " + runId, c -> {
             move(c, runId, lease, RunStatus.FAILED, shortened, "error_message = ?, finished_at = ?", shortened,
+=======
+        String shortened = message == null ? "unknown error" : message.length() > 4000 ? message.substring(0, 4000) : message;
+        inTransaction("Could not record the failure of run " + runId, c -> {
+            move(c, runId, RunStatus.FAILED, shortened, "error_message = ?, finished_at = ?", shortened,
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
                     Timestamp.from(clock.instant()));
             return null;
         });
@@ -294,6 +319,7 @@ public class JdbcAnalysisStore implements AnalysisStore {
     }
 
     @Override
+<<<<<<< HEAD
     public List<RunRecord> running(int limit) {
         String sql = "SELECT " + RUN_COLUMNS + " FROM analysis_run WHERE status = ? ORDER BY id ASC LIMIT ?";
         try (Connection c = dataSource.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
@@ -324,6 +350,8 @@ public class JdbcAnalysisStore implements AnalysisStore {
     }
 
     @Override
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     public List<Long> interruptRunningBefore(Instant cutoff, String message) {
         List<Long> ids = new ArrayList<>();
         try (Connection c = dataSource.getConnection();
@@ -346,7 +374,11 @@ public class JdbcAnalysisStore implements AnalysisStore {
                 if (lockStatus(c, id).orElse(null) != RunStatus.RUNNING) {
                     return false;
                 }
+<<<<<<< HEAD
                 move(c, id, null, RunStatus.INTERRUPTED, message, "error_message = ?, finished_at = ?", message,
+=======
+                move(c, id, RunStatus.INTERRUPTED, message, "error_message = ?, finished_at = ?", message,
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
                         Timestamp.from(clock.instant()));
                 return true;
             });
@@ -404,6 +436,7 @@ public class JdbcAnalysisStore implements AnalysisStore {
     }
 
     /** Runs the work in one transaction. A rule violation ({@link IllegalTransitionException}) rolls back and propagates as it is. */
+<<<<<<< HEAD
     /** A transaction lost to an InnoDB deadlock (1213) or lock wait timeout (1205) was rolled back whole, so it is safe to run again. */
     private static final int CONTENTION_ATTEMPTS = 5;
 
@@ -426,6 +459,9 @@ public class JdbcAnalysisStore implements AnalysisStore {
     }
 
     private <T> T inTransactionOnce(String what, Work<T> work) {
+=======
+    private <T> T inTransaction(String what, Work<T> work) {
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         try (Connection c = dataSource.getConnection()) {
             boolean autoCommit = c.getAutoCommit();
             c.setAutoCommit(false);
@@ -455,11 +491,16 @@ public class JdbcAnalysisStore implements AnalysisStore {
     }
 
     /** Checks the rule, changes the status and appends the history event, all on the caller's transaction. */
+<<<<<<< HEAD
     private void move(Connection c, long runId, Lease lease, RunStatus to, String reason, String assignments,
                       Object... params) throws SQLException {
         if (lease != null) {
             JdbcLeaseStore.requireHeld(c, lease); // before the run row is locked, so the lock order is always lease, then run
         }
+=======
+    private void move(Connection c, long runId, RunStatus to, String reason, String assignments, Object... params)
+            throws SQLException {
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         RunStatus from = lockStatus(c, runId).orElseThrow(() -> new IllegalArgumentException("No run " + runId));
         Transitions.require(WorkflowKind.ANALYSIS, runId, from.name(), to.name());
         Object[] all = new Object[params.length + 2];
@@ -540,6 +581,7 @@ public class JdbcAnalysisStore implements AnalysisStore {
         }
         return false;
     }
+<<<<<<< HEAD
 
     @Override
     public java.util.Map<String, Long> countByStatus() {
@@ -574,4 +616,6 @@ public class JdbcAnalysisStore implements AnalysisStore {
             throw new StoreException("Could not list active runs", e);
         }
     }
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 }

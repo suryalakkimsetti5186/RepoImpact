@@ -14,7 +14,10 @@ import com.repoimpact.store.AnalysisStore;
 import com.repoimpact.store.TestExecutionStore;
 import com.repoimpact.store.TestImpactStore;
 import org.springframework.beans.factory.annotation.Value;
+<<<<<<< HEAD
 import org.springframework.beans.factory.ObjectProvider;
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -49,8 +52,12 @@ public class PrCommentWiring {
             @Value("${repoimpact.github.comments.request-timeout-seconds:10}") int requestSeconds,
             @Value("${repoimpact.github.comments.max-attempts:3}") int maxAttempts,
             @Value("${repoimpact.github.comments.max-rate-limit-wait-seconds:5}") int maxRateLimitWaitSeconds,
+<<<<<<< HEAD
             @Value("${repoimpact.github.comments.total-budget-seconds:20}") int budgetSeconds,
             ObjectProvider<com.repoimpact.workflow.LeaseKeeper> leases) {
+=======
+            @Value("${repoimpact.github.comments.total-budget-seconds:20}") int budgetSeconds) {
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         String token = commentToken == null || commentToken.isBlank() ? githubToken : commentToken;
         PullRequestCommentApi api;
         if (enabled) {
@@ -65,11 +72,16 @@ public class PrCommentWiring {
             api = new DisabledApi();
         }
         Redactor redactor = new Redactor(List.of(nullToEmpty(commentToken), nullToEmpty(githubToken), nullToEmpty(webhookSecret)));
+<<<<<<< HEAD
         PrCommentService service = new PrCommentService(analyses, testImpact, executions, states, api,
                 new PrCommentRenderer(redactor), redactor, enabled, Duration.ofSeconds(clamp(budgetSeconds, 5, 60)),
                 Clock.systemUTC());
         service.commentLocks(leases.getIfAvailable());
         return service;
+=======
+        return new PrCommentService(analyses, testImpact, executions, states, api, new PrCommentRenderer(redactor), redactor,
+                enabled, Duration.ofSeconds(clamp(budgetSeconds, 5, 60)), Clock.systemUTC());
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     }
 
     private static int clamp(int value, int min, int max) {

@@ -19,7 +19,10 @@ public class InMemoryTestExecutionStore implements TestExecutionStore {
     private final Map<Long, TestExecutionRun> runs = new HashMap<>();
     private final Map<Long, List<TestExecutionResult>> results = new HashMap<>();
     private final InMemoryWorkflowHistory history;
+<<<<<<< HEAD
     private final LeaseStore leases;
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 
     public InMemoryTestExecutionStore() {
         this(Clock.systemUTC());
@@ -31,6 +34,7 @@ public class InMemoryTestExecutionStore implements TestExecutionStore {
 
     /** Several in-memory stores can share one history, the way the JDBC stores share one table. */
     public InMemoryTestExecutionStore(Clock clock, InMemoryWorkflowHistory history) {
+<<<<<<< HEAD
         this(clock, history, null);
     }
 
@@ -51,6 +55,10 @@ public class InMemoryTestExecutionStore implements TestExecutionStore {
         if (!leases.isHeld(lease)) {
             throw new LeaseLostException(lease.key());
         }
+=======
+        this.clock = clock;
+        this.history = history;
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     }
 
     public InMemoryWorkflowHistory history() {
@@ -99,6 +107,7 @@ public class InMemoryTestExecutionStore implements TestExecutionStore {
     }
 
     @Override
+<<<<<<< HEAD
     public boolean markRunning(long runId) {
         return markRunning(runId, null);
     }
@@ -106,6 +115,9 @@ public class InMemoryTestExecutionStore implements TestExecutionStore {
     @Override
     public synchronized boolean markRunning(long runId, Lease lease) {
         requireHeld(lease);
+=======
+    public synchronized boolean markRunning(long runId) {
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         TestExecutionRun run = runs.get(runId);
         if (run == null || run.status() != ExecutionStatus.QUEUED) {
             return false;
@@ -128,6 +140,7 @@ public class InMemoryTestExecutionStore implements TestExecutionStore {
     }
 
     @Override
+<<<<<<< HEAD
     public boolean finish(long runId, ExecutionFinish f, List<TestExecutionResult> rows) {
         return finish(runId, f, rows, null);
     }
@@ -135,6 +148,9 @@ public class InMemoryTestExecutionStore implements TestExecutionStore {
     @Override
     public synchronized boolean finish(long runId, ExecutionFinish f, List<TestExecutionResult> rows, Lease lease) {
         requireHeld(lease);
+=======
+    public synchronized boolean finish(long runId, ExecutionFinish f, List<TestExecutionResult> rows) {
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         TestExecutionRun run = runs.get(runId);
         if (run == null || !run.status().isActive()) {
             return false;
@@ -158,6 +174,7 @@ public class InMemoryTestExecutionStore implements TestExecutionStore {
     }
 
     @Override
+<<<<<<< HEAD
     public synchronized List<TestExecutionRun> active(int limit) {
         return runs.values().stream().filter(r -> r.status().isActive())
                 .sorted(java.util.Comparator.comparingLong(TestExecutionRun::id)).limit(limit).toList();
@@ -175,6 +192,8 @@ public class InMemoryTestExecutionStore implements TestExecutionStore {
     }
 
     @Override
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     public synchronized int interruptActive(String reason) {
         int changed = 0;
         for (Map.Entry<Long, TestExecutionRun> e : new ArrayList<>(runs.entrySet())) {
@@ -195,6 +214,7 @@ public class InMemoryTestExecutionStore implements TestExecutionStore {
                 r.failed(), r.errors(), r.skipped(), r.notRun(), r.queuedAt(), started, finished, r.durationMillis(),
                 r.log(), r.error());
     }
+<<<<<<< HEAD
 
     @Override
     public synchronized java.util.Map<String, Long> countByStatus() {
@@ -204,4 +224,6 @@ public class InMemoryTestExecutionStore implements TestExecutionStore {
         }
         return out;
     }
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 }

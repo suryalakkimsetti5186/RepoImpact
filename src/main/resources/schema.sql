@@ -211,6 +211,7 @@ CREATE TABLE IF NOT EXISTS analysis_event_key (
     created_at  DATETIME(6)  NOT NULL,
     CONSTRAINT fk_analysis_event_key_run FOREIGN KEY (run_id) REFERENCES analysis_run (id)
 );
+<<<<<<< HEAD
 
 -- Phase 7.5b: one row per held lease. A lease is exclusive ownership of a run (ANALYSIS:<id>, TEST_IMPACT:<analysis id>,
 -- EXECUTION:<id>) or of a pull request comment (COMMENT:<repository>#<number>). The primary key makes acquisition atomic.
@@ -240,3 +241,5 @@ CREATE TABLE IF NOT EXISTS workflow_retry (
     updated_at    DATETIME(6)  NOT NULL,
     PRIMARY KEY (kind, run_id)
 );
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768

@@ -63,6 +63,7 @@ public class InMemoryTestImpactStore implements TestImpactStore {
     }
 
     @Override
+<<<<<<< HEAD
     public synchronized java.util.List<TiaRun> running(int limit) {
         return runs.values().stream().filter(r -> r.status() == TiaStatus.RUNNING)
                 .sorted(java.util.Comparator.comparingLong(TiaRun::analysisId)).limit(limit).toList();
@@ -92,4 +93,9 @@ public class InMemoryTestImpactStore implements TestImpactStore {
         }
         return out;
     }
+=======
+    public synchronized Optional<TestImpactReport> report(long analysisId) {
+        return Optional.ofNullable(reports.get(analysisId));
+    }
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 }

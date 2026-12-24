@@ -34,6 +34,7 @@ public interface AnalysisStore {
      */
     boolean cancel(long runId, String reason);
 
+<<<<<<< HEAD
     /**
      * The same as {@link #markRunning(long)}, written on behalf of a worker that holds {@code lease}. When the lease is
      * no longer valid and owned by the caller, nothing is written and {@link LeaseLostException} is thrown. A null lease
@@ -53,6 +54,8 @@ public interface AnalysisStore {
     /** Moves one RUNNING analysis to INTERRUPTED. Returns false when it is in any other status (it finished meanwhile). */
     boolean interrupt(long runId, String message);
 
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     void markRunning(long runId);
 
     void recordCompareBase(long runId, String compareBaseSha);
@@ -80,10 +83,13 @@ public interface AnalysisStore {
 
     /** Newest runs first; {@code repository} may be null for all repositories. */
     List<RunRecord> recent(String repository, int limit);
+<<<<<<< HEAD
 
     /** Phase 7.5d: how many runs are in each status (only statuses that occur appear). For operational metrics. */
     java.util.Map<String, Long> countByStatus();
 
     /** Phase 7.5d: PENDING and RUNNING runs, oldest first, at most {@code limit}. For the operations job list. */
     List<RunRecord> active(int limit);
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 }

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 evaluation/datasets/real/
 evaluation/results/
 target/
@@ -5,3 +6,10 @@ target/
 *.env
 !.env.example
 *.log
+=======
+target/
+.idea/
+.env
+*.log
+*.db
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768

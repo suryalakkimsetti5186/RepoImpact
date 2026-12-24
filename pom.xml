@@ -20,8 +20,11 @@
     <properties>
         <java.version>21</java.version>
         <javaparser.version>3.26.2</javaparser.version>
+<<<<<<< HEAD
         <!-- 2.0.2 talks to Docker Engine 29 (the 1.x line sends API version 1.32, which Engine 29 refuses). Test scope only. -->
         <testcontainers.version>2.0.2</testcontainers.version>
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     </properties>
 
     <dependencies>
@@ -67,12 +70,15 @@
             <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
         </dependency>
+<<<<<<< HEAD
         <dependency>
             <groupId>org.testcontainers</groupId>
             <artifactId>testcontainers</artifactId>
             <version>${testcontainers.version}</version>
             <scope>test</scope>
         </dependency>
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     </dependencies>
 
     <build>
@@ -83,6 +89,7 @@
             </plugin>
         </plugins>
     </build>
+<<<<<<< HEAD
 
     <profiles>
         <!--
@@ -125,4 +132,6 @@
             </build>
         </profile>
     </profiles>
+=======
+>>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 </project>
