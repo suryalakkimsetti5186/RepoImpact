@@ -1,56 +1,13 @@
 # RepoImpact
 
-<<<<<<< HEAD
-Change impact analysis for Java repositories: which methods, and which tests, may be affected by a commit or pull request.
-Java 21, Spring Boot 3.3.5, Maven.
-
-| Phase | What | Doc |
-|---|---|---|
-| 1–3.6 | parsing, dependency graph, impact analysis, accuracy | `docs/phase-3.6-decisions.md`, `docs/ACCURACY_REPORT.md` |
-| 4 | GitHub webhooks, diff, stored reports | `docs/phase-4-github-integration.md` |
-| 5 | test impact analysis | `docs/phase-5-test-impact-analysis.md` |
-| 6 | authentication and authorization | `docs/phase-6-security.md` |
-| 7–7.5 | sandboxed test execution, PR comments, workflow, leases, retries, metrics and ops APIs | `docs/phase-7-*.md` |
-| 7.6 | integration tests on real MySQL, Docker, multiple instances and processes, GitHub, crash recovery (validation pending) | `docs/phase-7.6-integration.md` |
-
-## Build and test
-    mvn clean test
-    mvn clean package
-    mvn -Pintegration clean verify      # real MySQL (Testcontainers), Docker, two real jars, GitHub: see docs/phase-7.6-integration.md
-
-`mvn clean test` needs no Docker or MySQL. The `-Pintegration` profile needs Docker Desktop (or `REPOIMPACT_IT_MYSQL_URL` for an
-external MySQL plus Docker for the sandbox tests); with `-Dit.strict=false` missing infrastructure is skipped with a printed
-reason instead of failing. Live GitHub tests need your own test repository and token and are skipped without them.
-
-## Run
-    export REPOIMPACT_DB_PASSWORD=...  GITHUB_WEBHOOK_SECRET=...
-    export REPOIMPACT_ADMIN_USERNAME=admin  REPOIMPACT_ADMIN_PASSWORD_HASH='$2a$10$...'   # a BCrypt hash, see docs/phase-6-security.md
-    mvn spring-boot:run
-
-All values come from environment variables; `.env.example` lists them with placeholders. Never commit real ones.
-
-## API (HTTP Basic; GitHub webhooks use their signature instead)
-    curl -u admin:PASSWORD http://localhost:8080/api/analyses
-    curl -u admin:PASSWORD http://localhost:8080/api/analyses/12
-    curl -u admin:PASSWORD "http://localhost:8080/api/analyses/12/test-impact?confidence=HIGH"
-    curl -u admin:PASSWORD http://localhost:8080/api/analyses/12/test-impact/summary
-    POST /api/webhooks/github          (X-Hub-Signature-256, no login)
-    POST /api/analyses/{id}/test-impact/recompute   (ADMIN, needs the CSRF header: see docs/phase-6-security.md)
-
-Roles: `ADMIN` everything; `USER` read access to the repositories granted to that account. Without configured accounts every
-protected endpoint answers 401.
-
-## Evaluation
-See `evaluation/README.md`.
-=======
 **Automated Code Change Impact Analysis and Test Selection Platform for Java Repositories**
 
-RepoImpact analyzes code changes in Java repositories to identify potentially affected methods, dependencies, and tests before changes are merged. It integrates with GitHub workflows to automate impact analysis, test selection, and reporting.
+RepoImpact analyzes Java code changes to identify potentially affected methods, dependencies, and tests before changes are merged. It integrates with GitHub workflows to automate impact analysis, test selection, execution, and reporting.
 
 ## Key Features
 
 - Java source-code parsing and method-level dependency analysis.
-- Change detection using Git commits and Pull Requests.
+- Git commit and Pull Request change detection.
 - Dependency graph construction and impact propagation.
 - Test impact analysis and relevant test selection.
 - GitHub webhook integration and automated reporting.
@@ -58,18 +15,23 @@ RepoImpact analyzes code changes in Java repositories to identify potentially af
 - Pipeline orchestration and workflow lifecycle management.
 - Webhook idempotency and execution recovery.
 - JDBC persistence and database schema upgrades.
-- Configurable test execution and Pull Request comments.
+- Configurable sandboxed test execution.
+- Automated Pull Request comments.
+- Lease-based execution coordination and retry handling.
+- Integration testing with MySQL, Docker, multiple application instances, and separate processes.
+- Crash recovery and operational monitoring APIs.
 
 ## Project Progress
 
 | Phase | Implementation |
 |---|---|
-| Phases 1–3.6 | Parsing, dependency graph, impact analysis and accuracy evaluation |
-| Phase 4 | GitHub webhooks, diff analysis and stored reports |
-| Phase 5 | Test impact analysis |
-| Phase 6 | Authentication and authorization |
-| Phase 7 | Pipeline orchestration, workflow reliability, recovery and lifecycle management |
-| Phase 7.5a | Latest completed implementation and automated test validation |
+| 1–3.6 | Java parsing, dependency graph, impact analysis, and accuracy evaluation |
+| 4 | GitHub webhooks, diff analysis, and stored reports |
+| 5 | Test impact analysis and test selection |
+| 6 | Authentication and role-based authorization |
+| 7 | Pipeline orchestration, sandboxed execution, workflow lifecycle, recovery, and reliability |
+| 7.5 | JDBC leases, fencing, retries, workflow reliability, metrics, and operational APIs |
+| 7.6 | Integration testing for MySQL, Docker, multiple instances and processes, crash recovery, and GitHub integration |
 
 See the `docs/` directory for detailed phase documentation.
 
@@ -87,24 +49,50 @@ See the `docs/` directory for detailed phase documentation.
 
 ## Build and Test
 
+Run the standard test suite:
+
 ```bash
 mvn clean test
+```
+
+Build the application:
+
+```bash
 mvn clean package
 ```
 
-### Latest Verified Test Results — Phase 7.5a
+Run the integration test profile:
 
-- Automated tests executed: 1,009
-- Failures: 0
-- Errors: 0
-- Skipped: 1
-- Build: SUCCESS
+```bash
+mvn -Pintegration clean verify
+```
+
+The integration profile covers real MySQL, Docker-based sandbox execution, multiple application instances and processes, recovery scenarios, and GitHub integration tests.
+
+**Integration requirements:**
+- Docker Desktop, or an externally configured MySQL database using `REPOIMPACT_IT_MYSQL_URL` where supported.
+- Docker is still required for sandbox integration tests.
+- Live GitHub tests require a test repository and GitHub token.
+- With `-Dit.strict=false`, unavailable infrastructure can cause tests to be skipped with a reported reason. Skipped tests must not be counted as passed.
+
+See `docs/phase-7.6-integration.md` for configuration and validation details.
 
 ## Configuration
 
-Configure required environment variables before running the application.
+Configure the required environment variables before running the application.
 
-See `.env.example` for the required configuration variables. Never commit real credentials, API keys, database passwords, or webhook secrets.
+```bash
+export REPOIMPACT_DB_PASSWORD=...
+export GITHUB_WEBHOOK_SECRET=...
+export REPOIMPACT_ADMIN_USERNAME=admin
+export REPOIMPACT_ADMIN_PASSWORD_HASH='$2a$10$...'
+```
+
+The administrator password hash must be BCrypt-encoded.
+
+See `.env.example` and `docs/phase-6-security.md` for configuration details.
+
+Never commit real credentials, database passwords, API keys, or webhook secrets.
 
 ## Run
 
@@ -118,24 +106,32 @@ Protected endpoints use HTTP Basic authentication. GitHub webhook requests use s
 
 Example endpoints:
 
-```text
+```http
 GET  /api/analyses
 GET  /api/analyses/{id}
 GET  /api/analyses/{id}/test-impact
 GET  /api/analyses/{id}/test-impact/summary
+
 POST /api/webhooks/github
 POST /api/analyses/{id}/test-impact/recompute
 ```
+
+The recompute endpoint requires ADMIN authorization and the appropriate CSRF header.
+
+**Roles:**
+- `ADMIN` – Full access.
+- `USER` – Read access to repositories granted to that account.
+
+Without configured accounts, protected endpoints return `401 Unauthorized`.
 
 See `docs/phase-6-security.md` for authentication and authorization details.
 
 ## Evaluation
 
-See `evaluation/README.md` for evaluation methodology and results.
+See `evaluation/README.md` for the evaluation methodology, datasets, and results.
 
 ## Project Status
 
-**Latest completed milestone: Phase 7.5a**
+Latest implementation milestone: **Phase 7.6**
 
-Development and testing are ongoing.
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
+Development and validation are ongoing. Refer to the Phase 7.6 integration documentation and actual Maven test reports for the latest verified results.
