@@ -1,0 +1,7 @@
+evaluation/datasets/real/
+evaluation/results/
+target/
+.env
+*.env
+!.env.example
+*.log

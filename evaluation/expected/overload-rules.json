@@ -1,0 +1,73 @@
+{
+  "name": "overload-rules",
+  "type": "scenario",
+  "groundTruth": "manual: written by hand from the source and cross-checked against the Java compiler (javac)",
+  "description": "Overload resolution: widening before boxing, varargs after fixed arity, null arguments, the most specific overload, overloads inherited from a superclass.",
+  "edges": [
+    {
+      "caller": "Caller2#varargsNone()",
+      "callee": "Logger2#log(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Caller2#varargsMany()",
+      "callee": "Logger2#log(java.lang.String,java.lang.Object[])",
+      "kind": "exact"
+    },
+    {
+      "caller": "Caller2#fixedBeforeVarargs()",
+      "callee": "Logger2#log(int,java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Caller2#sumVarargs()",
+      "callee": "Logger2#sum(int[])",
+      "kind": "exact"
+    },
+    {
+      "caller": "Caller2#sumFixedWins()",
+      "callee": "Logger2#sum(long,long)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Caller2#wideningBeatsBoxing()",
+      "callee": "Logger2#pick(long)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Caller2#byteWidensToLong(byte)",
+      "callee": "Logger2#pick(long)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Caller2#stringIsAnObject()",
+      "callee": "Logger2#pick(java.lang.Object)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Caller2#nullToString()",
+      "callee": "Logger2#nul(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Caller2#nullPicksMostSpecific()",
+      "callee": "Logger2#nulObj(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Caller2#inheritedString()",
+      "callee": "Base2#send(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Caller2#inheritedInt()",
+      "callee": "Base2#send(int)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Caller2#ownDouble()",
+      "callee": "Derived2#send(double)",
+      "kind": "exact"
+    }
+  ]
+}

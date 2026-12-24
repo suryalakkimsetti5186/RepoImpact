@@ -1,0 +1,228 @@
+{
+  "name": "generics-overloads",
+  "type": "scenario",
+  "groundTruth": "manual: written by hand from the source and cross-checked against the Java compiler (javac)",
+  "description": "Overloads, generics, chained calls, inheritance, an interface hierarchy, lambdas and a diamond; hand-verified list that is also checked against javac in the unit tests.",
+  "edges": [
+    {
+      "caller": "app.Service#<init>()",
+      "callee": "app.Service#<init>(app.Calculator)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#overloads()",
+      "callee": "app.Calculator#add(int,int)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#overloads()",
+      "callee": "app.Calculator#add(double,double)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#overloads()",
+      "callee": "app.Calculator#add(java.lang.String,java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#staticAndGeneric()",
+      "callee": "app.Calculator#twice(int)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#staticAndGeneric()",
+      "callee": "app.Calculator#max(java.lang.Comparable,java.lang.Comparable)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#interfaces()",
+      "callee": "app.Circle#<init>(double)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#interfaces()",
+      "callee": "app.Shape#area()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#interfaces()",
+      "callee": "app.Circle#area()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "app.Service#interfaces()",
+      "callee": "app.Square#area()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "app.Service#interfaces()",
+      "callee": "app.Shape#label()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#interfaces()",
+      "callee": "app.Square#label()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "app.Service#inheritance()",
+      "callee": "app.Base#create()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#inheritance()",
+      "callee": "app.Base#describe()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#inheritance()",
+      "callee": "app.Derived#describe()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "app.Service#lambdas()",
+      "callee": "app.Shape#area()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#lambdas()",
+      "callee": "app.Circle#area()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "app.Service#lambdas()",
+      "callee": "app.Square#area()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "app.Service#lambdas()",
+      "callee": "app.Shape#label()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#lambdas()",
+      "callee": "app.Square#label()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "app.Service#methodReferences()",
+      "callee": "app.Shape#area()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#methodReferences()",
+      "callee": "app.Circle#area()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "app.Service#methodReferences()",
+      "callee": "app.Square#area()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "app.Service#methodReferences()",
+      "callee": "app.Service#helper()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#methodReferences()",
+      "callee": "app.Service#describe(app.Shape)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#chained()",
+      "callee": "app.Box#<init>(java.lang.Object)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#chained()",
+      "callee": "app.Circle#<init>(double)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#chained()",
+      "callee": "app.Box#map(java.util.function.Function)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#chained()",
+      "callee": "app.Circle#area()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#chained()",
+      "callee": "app.Box#get()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#chainedInference()",
+      "callee": "app.Box#<init>(java.lang.Object)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#chainedInference()",
+      "callee": "app.Circle#<init>(double)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#chainedInference()",
+      "callee": "app.Box#map(java.util.function.Function)",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#chainedInference()",
+      "callee": "app.Circle#area()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#chainedInference()",
+      "callee": "app.Box#get()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Shape#label()",
+      "callee": "app.Shape#area()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Shape#label()",
+      "callee": "app.Circle#area()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "app.Shape#label()",
+      "callee": "app.Square#area()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "app.Service$anonymousClass$Runnable#run()",
+      "callee": "app.Service#helper()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Service#enums()",
+      "callee": "app.Level#weight()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Base#describe()",
+      "callee": "app.Base#name()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Base#describe()",
+      "callee": "app.Derived#name()",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "app.Derived#describe()",
+      "callee": "app.Base#describe()",
+      "kind": "exact"
+    },
+    {
+      "caller": "app.Box#map(java.util.function.Function)",
+      "callee": "app.Box#<init>(java.lang.Object)",
+      "kind": "exact"
+    }
+  ]
+}

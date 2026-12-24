@@ -1,0 +1,13 @@
+{
+  "name": "commons-cli",
+  "type": "real",
+  "source": "https://github.com/apache/commons-cli",
+  "ref": "rel/commons-cli-1.9.0",
+  "groundTruth": "javac: the Java compiler's own resolution of every call (not a hand-written list); see datasets/manifest.json",
+  "categories": [
+    "methodIdentification",
+    "dependencyGraph",
+    "confirmedEdges",
+    "inferredEdges"
+  ]
+}

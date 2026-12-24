@@ -1,0 +1,47 @@
+{
+  "name": "change-moves",
+  "type": "scenario",
+  "groundTruth": "manual: written by hand from the source and cross-checked against the Java compiler (javac)",
+  "description": "A method moved to another file, a method moved between classes in one file, one deleted method replaced by two identical new ones (no rename may be guessed), and a caller updated. The Tax field initializer of Checkout is removed, so its synthetic field node is reported as deleted.",
+  "edges": [
+    {
+      "caller": "Shipping#express(double)",
+      "callee": "Shipping#quote(double,double)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Checkout#total(double)",
+      "callee": "Shipping#quote(double,double)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Checkout#total(double)",
+      "callee": "Levy#rate(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Report#line(Checkout)",
+      "callee": "Checkout#total(double)",
+      "kind": "exact"
+    }
+  ],
+  "changedMethods": {
+    "Tax#rate(java.lang.String)": "DELETED",
+    "Levy#rate(java.lang.String)": "ADDED",
+    "Pack#weighted(int,int)": "DELETED",
+    "Box#weighted(int,int)": "ADDED",
+    "Parser#parseA(java.lang.String)": "DELETED",
+    "Parser#parseB(java.lang.String)": "ADDED",
+    "Parser#parseC(java.lang.String)": "ADDED",
+    "Checkout#total(double)": "MODIFIED",
+    "Checkout#<field:tax>()": "DELETED"
+  },
+  "affectedMethods": [
+    "Report#line(Checkout)"
+  ],
+  "methodChanges": {
+    "Levy#rate(java.lang.String)": "RENAMED",
+    "Box#weighted(int,int)": "RENAMED",
+    "Checkout#total(double)": "MODIFIED"
+  }
+}

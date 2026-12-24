@@ -1,0 +1,88 @@
+# Hand-verified call links for src/test/resources/resolution.
+# Format: caller -> callee [CONFIRMED|INFERRED]; "implicit" marks links the language implies (initializers, anonymous-object creation) that are not calls in the source
+# CONFIRMED = the exact declaration the compiler binds the call to.
+# INFERRED  = an overriding method that could run instead (dynamic dispatch).
+# Calls to the JDK (List.forEach, Runnable.run, println, compareTo ...) are not dependencies and are not listed.
+
+# this(...) constructor call; "new Calculator()" has no declared constructor, so no link
+app.Service#<init>() -> app.Service#<init>(app.Calculator) [CONFIRMED]
+
+# overloads: argument types decide; (int, double) widens to add(double,double)
+app.Service#overloads() -> app.Calculator#add(int,int) [CONFIRMED]
+app.Service#overloads() -> app.Calculator#add(double,double) [CONFIRMED]
+app.Service#overloads() -> app.Calculator#add(java.lang.String,java.lang.String) [CONFIRMED]
+
+# static call and generic method
+app.Service#staticAndGeneric() -> app.Calculator#twice(int) [CONFIRMED]
+app.Service#staticAndGeneric() -> app.Calculator#max(java.lang.Comparable,java.lang.Comparable) [CONFIRMED]
+
+# interface: Shape.area/label are the bound targets; Circle and Square may run instead
+app.Service#interfaces() -> app.Circle#<init>(double) [CONFIRMED]
+app.Service#interfaces() -> app.Shape#area() [CONFIRMED]
+app.Service#interfaces() -> app.Circle#area() [INFERRED]
+app.Service#interfaces() -> app.Square#area() [INFERRED]
+app.Service#interfaces() -> app.Shape#label() [CONFIRMED]
+app.Service#interfaces() -> app.Square#label() [INFERRED]
+
+# inheritance: static call, then a call that Derived overrides
+app.Service#inheritance() -> app.Base#create() [CONFIRMED]
+app.Service#inheritance() -> app.Base#describe() [CONFIRMED]
+app.Service#inheritance() -> app.Derived#describe() [INFERRED]
+
+# lambda parameters get their types from List<Shape>
+app.Service#lambdas() -> app.Shape#area() [CONFIRMED]
+app.Service#lambdas() -> app.Circle#area() [INFERRED]
+app.Service#lambdas() -> app.Square#area() [INFERRED]
+app.Service#lambdas() -> app.Shape#label() [CONFIRMED]
+app.Service#lambdas() -> app.Square#label() [INFERRED]
+
+# method references: Shape::area, this::describe, and a call inside a lambda
+app.Service#methodReferences() -> app.Shape#area() [CONFIRMED]
+app.Service#methodReferences() -> app.Circle#area() [INFERRED]
+app.Service#methodReferences() -> app.Square#area() [INFERRED]
+app.Service#methodReferences() -> app.Service#helper() [CONFIRMED]
+app.Service#methodReferences() -> app.Service#describe(app.Shape) [CONFIRMED]
+
+# chained generic calls on a Box<Circle>, so the lambda parameter c is a Circle (no subtypes of Circle)
+app.Service#chained() -> app.Box#<init>(java.lang.Object) [CONFIRMED]
+app.Service#chained() -> app.Circle#<init>(double) [CONFIRMED]
+app.Service#chained() -> app.Box#map(java.util.function.Function) [CONFIRMED]
+app.Service#chained() -> app.Circle#area() [CONFIRMED]
+app.Service#chained() -> app.Box#get() [CONFIRMED]
+
+# same chain with diamond + lambda inference. The true links are known; [ANY] means the analyzer must
+# report them, at whatever confidence the installed JavaSymbolSolver version can reach. Older solver
+# versions cannot infer through this chain and fall back to INFERRED/UNKNOWN; newer ones may CONFIRM.
+app.Service#chainedInference() -> app.Box#<init>(java.lang.Object) [ANY]
+app.Service#chainedInference() -> app.Circle#<init>(double) [ANY]
+app.Service#chainedInference() -> app.Box#map(java.util.function.Function) [ANY]
+app.Service#chainedInference() -> app.Circle#area() [ANY]
+app.Service#chainedInference() -> app.Box#get() [ANY]
+
+# a default method calling the abstract method of its own interface
+app.Shape#label() -> app.Shape#area() [CONFIRMED]
+app.Shape#label() -> app.Circle#area() [INFERRED]
+app.Shape#label() -> app.Square#area() [INFERRED]
+
+# a call made inside an anonymous class belongs to that class's own method (Service$anonymousClass$Runnable.run)
+app.Service$anonymousClass$Runnable#run() -> app.Service#helper() [CONFIRMED]
+
+# the method that creates the anonymous object is linked to the methods of that object
+# (INFERRED: they run when the object is used, which may be somewhere else)
+app.Service#anonymousClass() -> app.Service$anonymousClass$Runnable#run() [INFERRED implicit]
+
+# the constructor that does not delegate runs the field initializer "shapes = new ArrayList<>()"
+app.Service#<init>(app.Calculator) -> app.Service#<field:shapes>() [CONFIRMED implicit]
+
+# enum method
+app.Service#enums() -> app.Level#weight() [CONFIRMED]
+
+# implicit this call that a subclass overrides
+app.Base#describe() -> app.Base#name() [CONFIRMED]
+app.Base#describe() -> app.Derived#name() [INFERRED]
+
+# super call is not dynamic: no link to overriders
+app.Derived#describe() -> app.Base#describe() [CONFIRMED]
+
+# diamond constructor inside a generic method
+app.Box#map(java.util.function.Function) -> app.Box#<init>(java.lang.Object) [CONFIRMED]

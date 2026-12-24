@@ -1,0 +1,153 @@
+{
+  "name": "generic-inheritance",
+  "type": "scenario",
+  "groundTruth": "manual: written by hand from the source and cross-checked against the Java compiler (javac)",
+  "description": "Generic superclass and interface (Repo<T,ID>, BaseRepo<T>), bounded type parameter (Box<T extends Number>), overrides with the type argument, an overload that does not override, interface implementation and default method, inherited method calls, constructor chaining (this/super), JDK chained calls that share a name with a repository method.",
+  "edges": [
+    {
+      "caller": "BaseRepo#save(java.lang.Object)",
+      "callee": "BaseRepo#log(java.lang.Object)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Client4#boundedPut(Box)",
+      "callee": "Box#put(java.lang.Number)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Client4#boundedPut(Box)",
+      "callee": "IntBox#put(java.lang.Integer)",
+      "kind": "possible"
+    },
+    {
+      "caller": "Client4#direct(User)",
+      "callee": "BaseRepo#save(java.lang.Object)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Client4#directFind()",
+      "callee": "UserRepo#find(java.lang.Long)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Client4#encodeObject(Encoder,java.lang.Object)",
+      "callee": "Encoder#encode(java.lang.Object)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Client4#encodeObject(Encoder,java.lang.Object)",
+      "callee": "Whole#encode(java.lang.Object)",
+      "kind": "possible"
+    },
+    {
+      "caller": "Client4#printStringOverload(Printer)",
+      "callee": "Printer#out(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Client4#subclassPut(IntBox)",
+      "callee": "IntBox#put(java.lang.Integer)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Client4#viaInterface(Repo)",
+      "callee": "Repo#find(java.lang.Object)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Client4#viaInterface(Repo)",
+      "callee": "UserRepo#find(java.lang.Long)",
+      "kind": "possible"
+    },
+    {
+      "caller": "Client4#viaInterfaceSave(Repo,User)",
+      "callee": "BaseRepo#save(java.lang.Object)",
+      "kind": "possible"
+    },
+    {
+      "caller": "Client4#viaInterfaceSave(Repo,User)",
+      "callee": "Repo#save(java.lang.Object)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Cube#<init>(double)",
+      "callee": "Square#<init>(double)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Cube#label()",
+      "callee": "Shape#describe()",
+      "kind": "exact"
+    },
+    {
+      "caller": "Cube#volume()",
+      "callee": "Square#area()",
+      "kind": "exact"
+    },
+    {
+      "caller": "Shape#describe()",
+      "callee": "Shape#area()",
+      "kind": "exact"
+    },
+    {
+      "caller": "Shape#describe()",
+      "callee": "Square#area()",
+      "kind": "possible"
+    },
+    {
+      "caller": "Shapes#build()",
+      "callee": "Cube#<init>(double)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Shapes#build()",
+      "callee": "Cube#volume()",
+      "kind": "exact"
+    },
+    {
+      "caller": "Shapes#build()",
+      "callee": "Shape#area()",
+      "kind": "exact"
+    },
+    {
+      "caller": "Shapes#build()",
+      "callee": "Square#<init>()",
+      "kind": "exact"
+    },
+    {
+      "caller": "Shapes#build()",
+      "callee": "Square#area()",
+      "kind": "exact"
+    },
+    {
+      "caller": "Shapes#describeAll(java.util.List)",
+      "callee": "Shape#area()",
+      "kind": "exact"
+    },
+    {
+      "caller": "Shapes#describeAll(java.util.List)",
+      "callee": "Shape#describe()",
+      "kind": "exact"
+    },
+    {
+      "caller": "Shapes#describeAll(java.util.List)",
+      "callee": "Square#area()",
+      "kind": "possible"
+    },
+    {
+      "caller": "Shapes#inherited()",
+      "callee": "Cube#<init>(double)",
+      "kind": "exact"
+    },
+    {
+      "caller": "Shapes#inherited()",
+      "callee": "Cube#label()",
+      "kind": "exact"
+    },
+    {
+      "caller": "Square#<init>()",
+      "callee": "Square#<init>(double)",
+      "kind": "exact"
+    }
+  ]
+}

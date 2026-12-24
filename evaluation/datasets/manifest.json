@@ -1,0 +1,8 @@
+{
+  "about": "Real Java projects used for the compiler-verified evaluation. Clone them with evaluation/fetch-datasets.sh. Ground truth is the Java compiler (javac), not a hand-written list.",
+  "repositories": [
+    {"name": "gson", "url": "https://github.com/google/gson", "ref": "gson-parent-2.11.0", "sourceRoot": "gson/src/main/java", "stubs": "stubs/gson"},
+    {"name": "commons-cli", "url": "https://github.com/apache/commons-cli", "ref": "rel/commons-cli-1.9.0", "sourceRoot": "src/main/java"},
+    {"name": "commons-codec", "url": "https://github.com/apache/commons-codec", "ref": "rel/commons-codec-1.17.1", "sourceRoot": "src/main/java"}
+  ]
+}

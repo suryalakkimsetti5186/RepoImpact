@@ -1,0 +1,7 @@
+[
+ {"name":"circle-area","changes":[{"method":"dsp.Circle#area()","type":"MODIFIED"}]},
+ {"name":"square-area","changes":[{"method":"dsp.Square#area()","type":"MODIFIED"}]},
+ {"name":"slow-branch","changes":[{"method":"dsp.Canvas#slow()","type":"MODIFIED"}]},
+ {"name":"reflective-hook","changes":[{"method":"dsp.Plugin#hook()","type":"MODIFIED"}]},
+ {"name":"unrelated","changes":[{"method":"dsp.Unrelated#value()","type":"MODIFIED"}]}
+]

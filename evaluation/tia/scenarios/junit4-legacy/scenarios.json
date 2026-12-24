@@ -1,0 +1,6 @@
+[
+ {"name":"deposit","changes":[{"method":"legacy.Account#deposit(long)","type":"MODIFIED"}]},
+ {"name":"balance","changes":[{"method":"legacy.Account#balance()","type":"MODIFIED"}]},
+ {"name":"ledger-size","changes":[{"method":"legacy.Ledger#size()","type":"MODIFIED"}]},
+ {"name":"interest","changes":[{"method":"legacy.Interest#apply(legacy.Account,int)","type":"MODIFIED"}]}
+]

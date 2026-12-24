@@ -1,0 +1,173 @@
+{
+  "name": "anonymous-identity",
+  "type": "scenario",
+  "groundTruth": "manual: written by hand from the source and cross-checked against the Java compiler (javac)",
+  "description": "Several anonymous classes of one interface: in field initializers, in one method (the second is numbered), nested inside another anonymous class; dispatch through the interface reaches every implementation.",
+  "edges": [
+    {
+      "caller": "an.Events$<field:first>$Handler#handle(java.lang.String)",
+      "callee": "an.Audit#record(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "an.Events$<field:second>$Handler#handle(java.lang.String)",
+      "callee": "an.Counter#bump()",
+      "kind": "exact"
+    },
+    {
+      "caller": "an.Events$register$Handler#handle(java.lang.String)",
+      "callee": "an.Audit#record(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "an.Events$register$Handler$2#handle(java.lang.String)",
+      "callee": "an.Counter#bump()",
+      "kind": "exact"
+    },
+    {
+      "caller": "an.Events$nested$Handler$handle$Handler#handle(java.lang.String)",
+      "callee": "an.Counter#bump()",
+      "kind": "exact"
+    },
+    {
+      "caller": "an.Events#register()",
+      "callee": "an.Handler#handle(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "an.Events#register()",
+      "callee": "an.Events$<field:first>$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#register()",
+      "callee": "an.Events$<field:second>$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#register()",
+      "callee": "an.Events$register$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#register()",
+      "callee": "an.Events$register$Handler$2#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#register()",
+      "callee": "an.Events$nested$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#register()",
+      "callee": "an.Events$nested$Handler$handle$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#nested()",
+      "callee": "an.Handler#handle(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "an.Events#nested()",
+      "callee": "an.Events$<field:first>$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#nested()",
+      "callee": "an.Events$<field:second>$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#nested()",
+      "callee": "an.Events$register$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#nested()",
+      "callee": "an.Events$register$Handler$2#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#nested()",
+      "callee": "an.Events$nested$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#nested()",
+      "callee": "an.Events$nested$Handler$handle$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#fire(an.Handler)",
+      "callee": "an.Handler#handle(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "an.Events#fire(an.Handler)",
+      "callee": "an.Events$<field:first>$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#fire(an.Handler)",
+      "callee": "an.Events$<field:second>$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#fire(an.Handler)",
+      "callee": "an.Events$register$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#fire(an.Handler)",
+      "callee": "an.Events$register$Handler$2#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#fire(an.Handler)",
+      "callee": "an.Events$nested$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events#fire(an.Handler)",
+      "callee": "an.Events$nested$Handler$handle$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events$nested$Handler#handle(java.lang.String)",
+      "callee": "an.Handler#handle(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "an.Events$nested$Handler#handle(java.lang.String)",
+      "callee": "an.Events$<field:first>$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events$nested$Handler#handle(java.lang.String)",
+      "callee": "an.Events$<field:second>$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events$nested$Handler#handle(java.lang.String)",
+      "callee": "an.Events$register$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events$nested$Handler#handle(java.lang.String)",
+      "callee": "an.Events$register$Handler$2#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events$nested$Handler#handle(java.lang.String)",
+      "callee": "an.Events$nested$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "an.Events$nested$Handler#handle(java.lang.String)",
+      "callee": "an.Events$nested$Handler$handle$Handler#handle(java.lang.String)",
+      "kind": "dispatch"
+    }
+  ]
+}

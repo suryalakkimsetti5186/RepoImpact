@@ -1,0 +1,113 @@
+{
+  "name": "inheritance-dispatch",
+  "type": "scenario",
+  "groundTruth": "manual: written by hand from the source and cross-checked against the Java compiler (javac)",
+  "description": "Interface + abstract class + two implementations: overriding, super calls, explicit and implicit super() constructors, default interface method, overloads, dynamic dispatch.",
+  "edges": [
+    {
+      "caller": "shop.BaseNotifier#<init>()",
+      "callee": "shop.BaseNotifier#init()",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.BaseNotifier#send(java.lang.String)",
+      "callee": "shop.BaseNotifier#log(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.EmailNotifier#<init>(java.lang.String)",
+      "callee": "shop.BaseNotifier#<init>()",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.EmailNotifier#<init>(java.lang.String)",
+      "callee": "shop.EmailNotifier#connect(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.EmailNotifier#send(java.lang.String)",
+      "callee": "shop.BaseNotifier#send(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.EmailNotifier#send(java.lang.String)",
+      "callee": "shop.EmailNotifier#deliver(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.SmsNotifier#<init>()",
+      "callee": "shop.BaseNotifier#<init>()",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.SmsNotifier#send(java.lang.String)",
+      "callee": "shop.SmsNotifier#transmit(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.Notifier#sendTwice(java.lang.String)",
+      "callee": "shop.Notifier#send(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.Checkout#complete()",
+      "callee": "shop.Notifier#send(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.Checkout#completeTwice()",
+      "callee": "shop.Notifier#sendTwice(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.Checkout#email()",
+      "callee": "shop.EmailNotifier#<init>(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.Checkout#email()",
+      "callee": "shop.EmailNotifier#send(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.Checkout#show()",
+      "callee": "shop.Checkout#print(int)",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.Checkout#show()",
+      "callee": "shop.Checkout#print(java.lang.String)",
+      "kind": "exact"
+    },
+    {
+      "caller": "shop.Notifier#sendTwice(java.lang.String)",
+      "callee": "shop.BaseNotifier#send(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "shop.Notifier#sendTwice(java.lang.String)",
+      "callee": "shop.EmailNotifier#send(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "shop.Notifier#sendTwice(java.lang.String)",
+      "callee": "shop.SmsNotifier#send(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "shop.Checkout#complete()",
+      "callee": "shop.BaseNotifier#send(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "shop.Checkout#complete()",
+      "callee": "shop.EmailNotifier#send(java.lang.String)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "shop.Checkout#complete()",
+      "callee": "shop.SmsNotifier#send(java.lang.String)",
+      "kind": "dispatch"
+    }
+  ]
+}

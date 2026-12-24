@@ -1,0 +1,24 @@
+{
+  "name": "change-rename-move",
+  "type": "scenario",
+  "groundTruth": "manual: written by hand from the source and cross-checked against the Java compiler (javac)",
+  "description": "A method renamed, a method moved to another class, a parameter added, and a caller updated.",
+  "changedMethods": {
+    "Pricing#computeTotal(double,int)": "DELETED",
+    "Pricing#calculateTotal(double,int)": "ADDED",
+    "Pricing#fee(double)": "DELETED",
+    "Fees#fee(double)": "ADDED",
+    "Cart#checkout()": "MODIFIED",
+    "Util#trim(java.lang.String)": "DELETED",
+    "Util#trim(java.lang.String,int)": "ADDED"
+  },
+  "affectedMethods": [
+    "Report#line()"
+  ],
+  "methodChanges": {
+    "Pricing#calculateTotal(double,int)": "RENAMED",
+    "Fees#fee(double)": "RENAMED",
+    "Cart#checkout()": "MODIFIED",
+    "Util#trim(java.lang.String,int)": "MODIFIED"
+  }
+}

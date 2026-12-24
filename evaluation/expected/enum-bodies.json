@@ -1,0 +1,68 @@
+{
+  "name": "enum-bodies",
+  "type": "scenario",
+  "groundTruth": "manual: written by hand from the source and cross-checked against the Java compiler (javac)",
+  "description": "Enum constants with their own class bodies: methods declared in the bodies, calls to the enclosing enum, an override per constant, dispatch through the abstract method.",
+  "edges": [
+    {
+      "caller": "com.acme.Operation$ADD#execute(int,int)",
+      "callee": "com.acme.Operation#calculate(int,int)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.acme.Operation$MULTIPLY#execute(int,int)",
+      "callee": "com.acme.Operation$MULTIPLY#helper(int)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.acme.Operation$MULTIPLY#helper(int)",
+      "callee": "com.acme.Operation#calculate(int,int)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.acme.Operation$NEGATE#execute(int,int)",
+      "callee": "com.acme.Operation#fallback(int)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.acme.Runner#run(com.acme.Operation)",
+      "callee": "com.acme.Operation#execute(int,int)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.acme.Runner#run(com.acme.Operation)",
+      "callee": "com.acme.Operation$ADD#execute(int,int)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "com.acme.Runner#run(com.acme.Operation)",
+      "callee": "com.acme.Operation$MULTIPLY#execute(int,int)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "com.acme.Runner#run(com.acme.Operation)",
+      "callee": "com.acme.Operation$NEGATE#execute(int,int)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "com.acme.Runner#viaAdd()",
+      "callee": "com.acme.Operation#execute(int,int)",
+      "kind": "exact"
+    },
+    {
+      "caller": "com.acme.Runner#viaAdd()",
+      "callee": "com.acme.Operation$ADD#execute(int,int)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "com.acme.Runner#viaAdd()",
+      "callee": "com.acme.Operation$MULTIPLY#execute(int,int)",
+      "kind": "dispatch"
+    },
+    {
+      "caller": "com.acme.Runner#viaAdd()",
+      "callee": "com.acme.Operation$NEGATE#execute(int,int)",
+      "kind": "dispatch"
+    }
+  ]
+}

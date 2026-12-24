@@ -1,0 +1,7 @@
+[
+ {"name":"leaf-repository","changes":[{"method":"shop.PaymentRepository#save(java.lang.String)","type":"MODIFIED"}]},
+ {"name":"middle-service","changes":[{"method":"shop.PaymentService#refund(java.lang.String)","type":"MODIFIED"}]},
+ {"name":"top-controller","changes":[{"method":"shop.OrderController#cancel(java.lang.String)","type":"MODIFIED"}]},
+ {"name":"unreferenced-method","changes":[{"method":"shop.PaymentService#audit()","type":"MODIFIED"}]},
+ {"name":"two-changes","changes":[{"method":"shop.Report#print()","type":"MODIFIED"},{"method":"shop.PaymentRepository#find(java.lang.String)","type":"MODIFIED"}]}
+]
