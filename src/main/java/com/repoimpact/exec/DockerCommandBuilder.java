@@ -109,7 +109,6 @@ public final class DockerCommandBuilder {
         return List.of(settings.dockerBinary(), "ps", "-aq", "--no-trunc", "--filter", "label=repoimpact=1");
     }
 
-<<<<<<< HEAD
     /** Ids of the containers of one run (named ri-RUNID-...), so recovering one run never touches another instance's. */
     public List<String> listForRun(long runId) {
         if (runId < 0) {
@@ -119,8 +118,6 @@ public final class DockerCommandBuilder {
                 "--filter", "name=ri-" + runId + "-");
     }
 
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     /** Removes the given container ids; the caller has checked that each is a hexadecimal id. */
     public List<String> removeAll(List<String> ids) {
         List<String> c = new java.util.ArrayList<>(List.of(settings.dockerBinary(), "rm", "-f"));

@@ -1,0 +1,17 @@
+# Used ONLY by scripts/startup-drills.ps1, always together with docker-compose.yml and a separate project name
+# (repoimpact-drill-*), so it never touches the real containers, network or volumes.
+# It replaces the application's env file and database settings so a drill never reads the real .env.
+services:
+  app:
+    env_file: !override
+      - ${DRILL_ENV_FILE:?set by scripts/startup-drills.ps1}
+    restart: "no"
+    ports: !override
+      - "127.0.0.1:${DRILL_HTTP_PORT:-18080}:8080"
+    environment:
+      REPOIMPACT_DB_URL: ${DRILL_DB_URL:?set by scripts/startup-drills.ps1}
+      REPOIMPACT_DB_PASSWORD: ${DRILL_APP_DB_PASSWORD:?set by scripts/startup-drills.ps1}
+      REPOIMPACT_ADMIN_USERNAME: ${DRILL_ADMIN_USERNAME-admin}
+      REPOIMPACT_ADMIN_PASSWORD_HASH: ${DRILL_ADMIN_HASH-}
+      REPOIMPACT_STARTUP_DB_WAIT_SECONDS: ${DRILL_DB_WAIT_SECONDS:-5}
+      REPOIMPACT_STARTUP_CHECK_GITHUB: "false"

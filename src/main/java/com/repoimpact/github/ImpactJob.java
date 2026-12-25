@@ -1,23 +1,17 @@
 package com.repoimpact.github;
 
-<<<<<<< HEAD
 import com.repoimpact.metrics.Metrics;
 import com.repoimpact.metrics.MetricsRegistry;
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 import com.repoimpact.impact.CommitImpact;
 import com.repoimpact.impact.CommitImpactService;
 import com.repoimpact.store.AnalysisStore;
 import com.repoimpact.store.IllegalTransitionException;
-<<<<<<< HEAD
 import com.repoimpact.store.LeaseKeys;
 import com.repoimpact.store.LeaseLostException;
 import com.repoimpact.store.RetryDecision;
 import com.repoimpact.store.RetryKind;
 import com.repoimpact.workflow.LeaseKeeper;
 import com.repoimpact.workflow.RetryCoordinator;
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 
 
 /**
@@ -36,12 +30,9 @@ public class ImpactJob {
     private final AnalysisStore store;
     private final Analysis analysis;
     private AfterAnalysis afterAnalysis;
-<<<<<<< HEAD
     private LeaseKeeper leases;
     private RetryCoordinator retries;
     private volatile MetricsRegistry metrics;
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 
     /** Work that follows a completed run, such as the Phase 5 test impact analysis. */
     public interface AfterAnalysis {
@@ -52,7 +43,6 @@ public class ImpactJob {
         this.afterAnalysis = afterAnalysis;
     }
 
-<<<<<<< HEAD
     /**
      * Turns on failure classification and bounded retries for analyses. A failed run is still marked FAILED exactly as
      * before; the retry record only says whether, and when, it will be requeued. Without one nothing changes.
@@ -80,8 +70,6 @@ public class ImpactJob {
         this.leases = leases;
     }
 
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     public ImpactJob(RepositoryManager repositories, AnalysisStore store) {
         this(repositories, store, new CommitImpactService()::analyze);
     }
@@ -93,7 +81,6 @@ public class ImpactJob {
     }
 
     public void run(long runId, WebhookEvent event) {
-<<<<<<< HEAD
         long startedNanos = System.nanoTime();
         LeaseKeeper.Held held = null;
         try {
@@ -140,14 +127,6 @@ public class ImpactJob {
                 held.close();
                 held = null;
             }
-=======
-        try {
-            store.markRunning(runId);
-            RepositoryManager.Prepared prepared = repositories.prepare(event);
-            store.recordCompareBase(runId, prepared.compareBaseSha());
-            CommitImpact impact = analysis.analyze(prepared.repo(), prepared.compareBaseSha(), prepared.headSha());
-            store.complete(runId, impact);
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             if (afterAnalysis != null) {
                 try {
                     afterAnalysis.run(runId, prepared);
@@ -156,12 +135,9 @@ public class ImpactJob {
                     System.err.println("Follow-up of run " + runId + " failed: " + followUp.getMessage());
                 }
             }
-<<<<<<< HEAD
         } catch (LeaseLostException e) {
             // Another instance recovered or claimed the run. It owns the outcome now, so this worker writes nothing.
             System.err.println("Run " + runId + " lost its lease; this worker's result is discarded");
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         } catch (IllegalTransitionException e) {
             // Someone else changed the run first (an operator cancelled it, or recovery marked it interrupted). The
             // stored status is the truth, so nothing is overwritten and nothing is reported as failed.
@@ -169,7 +145,6 @@ public class ImpactJob {
         } catch (Exception | StackOverflowError e) {
             // Never let an event disappear silently; the run keeps the reason.
             try {
-<<<<<<< HEAD
                 if (held != null && held.lost()) {
                     System.err.println("Run " + runId + " lost its lease; this worker's failure is not recorded");
                 } else {
@@ -195,12 +170,6 @@ public class ImpactJob {
             if (held != null) {
                 held.close();
             }
-=======
-                store.fail(runId, describe(e));
-            } catch (RuntimeException storeFailure) {
-                System.err.println("Could not record failure of run " + runId + ": " + storeFailure.getMessage());
-            }
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         }
     }
 

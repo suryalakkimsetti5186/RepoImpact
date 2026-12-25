@@ -218,7 +218,6 @@ public class JdbcTestImpactStore implements TestImpactStore {
     // ------------------------------------------------------------------ rows
 
     @Override
-<<<<<<< HEAD
     public List<TiaRun> running(int limit) {
         List<Long> ids = new ArrayList<>();
         try (Connection c = dataSource.getConnection();
@@ -253,8 +252,6 @@ public class JdbcTestImpactStore implements TestImpactStore {
     }
 
     @Override
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     public List<Long> interruptRunningBefore(Instant cutoff, String message) {
         try (Connection c = dataSource.getConnection()) {
             List<Long> ids = new ArrayList<>();
@@ -428,7 +425,6 @@ public class JdbcTestImpactStore implements TestImpactStore {
         }
         return false;
     }
-<<<<<<< HEAD
 
     @Override
     public java.util.Map<String, Long> countByStatus() {
@@ -444,6 +440,4 @@ public class JdbcTestImpactStore implements TestImpactStore {
             throw new StoreException("Could not count runs by status", e);
         }
     }
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 }

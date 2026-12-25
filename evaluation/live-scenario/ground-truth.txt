@@ -1,0 +1,15 @@
+# Hand-derived BEFORE running RepoImpact, by reading the two source trees in base/ and head/.
+# CHANGED   = method whose body differs between base and head.
+# AFFECTED  = existing method that calls the changed method directly or through other methods (production and test code).
+# UNAFFECTED= method that does not reach the changed method; reporting it is a false positive.
+CHANGED com.acme.shop.PricingService#basePrice(int)
+AFFECTED com.acme.shop.CartService#total(int)
+AFFECTED com.acme.shop.CheckoutService#checkout(int)
+AFFECTED com.acme.shop.ReportService#dailyReport()
+AFFECTED com.acme.shop.PricingServiceTest#basePriceIsPositive()
+AFFECTED com.acme.shop.CheckoutServiceTest#checkoutChargesForItems()
+UNAFFECTED com.acme.shop.PricingService#shippingFee(int)
+UNAFFECTED com.acme.shop.PricingServiceTest#shippingIsFreeForBigOrders()
+UNAFFECTED com.acme.shop.AuditService#log(java.lang.String)
+UNAFFECTED com.acme.shop.NotificationService#send(java.lang.String)
+UNAFFECTED com.acme.shop.NotificationServiceTest#sendWritesAnAuditEntry()

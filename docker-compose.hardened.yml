@@ -1,0 +1,13 @@
+# Optional hardening layer (Phase 9): read-only root filesystem and dropped capabilities for the APPLICATION only.
+#   docker compose -f docker-compose.yml -f docker-compose.hardened.yml up -d
+# Not applied to MySQL (it must write to its data directory and runtime paths).
+# The application writes only to: /workspace (named volume), /tmp (tmpfs below). Verified by scripts/verify-hardening.ps1.
+services:
+  app:
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777,nosuid,nodev
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

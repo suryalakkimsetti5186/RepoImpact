@@ -12,10 +12,7 @@ import com.repoimpact.tia.TestImpactRunner;
 import com.repoimpact.workflow.StaleRunRecovery;
 import com.repoimpact.store.JdbcSourceStore;
 import com.repoimpact.store.SourceStore;
-<<<<<<< HEAD
 import org.springframework.beans.factory.ObjectProvider;
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -67,7 +64,6 @@ public class WebhookWiring {
 
     @Bean
     public TestImpactRunner testImpactRunner(AnalysisStore store, TestImpactStore testImpactStore,
-<<<<<<< HEAD
                                              RepositoryManager repositories, ThreadPoolExecutor analysisExecutor,
                                              ObjectProvider<com.repoimpact.workflow.LeaseKeeper> leases,
                                              ObjectProvider<com.repoimpact.workflow.RetryCoordinator> retries) {
@@ -75,10 +71,6 @@ public class WebhookWiring {
         runner.setLeases(leases.getIfAvailable());
         runner.setRetries(retries.getIfAvailable());
         return runner;
-=======
-                                             RepositoryManager repositories, ThreadPoolExecutor analysisExecutor) {
-        return new TestImpactRunner(store, testImpactStore, repositories, analysisExecutor);
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     }
 
     @Bean
@@ -88,17 +80,12 @@ public class WebhookWiring {
 
     @Bean
     public ImpactJob impactJob(AnalysisStore store, RepositoryManager repositories, TestImpactRunner testImpactRunner,
-<<<<<<< HEAD
                                com.repoimpact.workflow.PipelineCoordinator coordinator,
                                ObjectProvider<com.repoimpact.workflow.LeaseKeeper> leases,
                                ObjectProvider<com.repoimpact.workflow.RetryCoordinator> retries) {
         ImpactJob job = new ImpactJob(repositories, store);
         job.setLeases(leases.getIfAvailable());
         job.setRetries(retries.getIfAvailable());
-=======
-                               com.repoimpact.workflow.PipelineCoordinator coordinator) {
-        ImpactJob job = new ImpactJob(repositories, store);
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         job.setAfterAnalysis((runId, prepared) -> {
             testImpactRunner.afterAnalysis(runId, prepared);
             coordinator.afterImpact(runId); // does nothing unless auto-run-tests or auto-comment is on
@@ -147,7 +134,6 @@ public class WebhookWiring {
 
     @Bean
     public ApplicationRunner interruptStaleRuns(StaleRunRecovery recovery,
-<<<<<<< HEAD
                                                 @Value("${repoimpact.recovery.interrupt-running:true}") boolean enabled,
                                                 ObjectProvider<com.repoimpact.workflow.LeaseKeeper> leases) {
         // With leases on, LeaseWiring recovers only runs whose lease expired; interrupting every RUNNING row here would
@@ -155,11 +141,6 @@ public class WebhookWiring {
         boolean leasesOn = leases.getIfAvailable() != null;
         return args -> {
             if (enabled && !leasesOn) {
-=======
-                                                @Value("${repoimpact.recovery.interrupt-running:true}") boolean enabled) {
-        return args -> {
-            if (enabled) {
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
                 StaleRunRecovery.Result r = recovery.recover();
                 if (r.total() > 0) {
                     System.out.println("Marked " + r.analyses().size() + " analyses and " + r.testImpact().size()

@@ -21,10 +21,7 @@ public class InMemoryAnalysisStore implements AnalysisStore {
     private final Map<String, Long> byDelivery = new HashMap<>();
     private final Map<String, Long> byEvent = new HashMap<>();
     private final InMemoryWorkflowHistory history;
-<<<<<<< HEAD
     private final LeaseStore leases;
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     private final Map<Long, List<ChangedMethod>> changed = new HashMap<>();
     private final Map<Long, List<ImpactedMethod>> affected = new HashMap<>();
     private long nextId = 1;
@@ -39,7 +36,6 @@ public class InMemoryAnalysisStore implements AnalysisStore {
 
     /** Several in-memory stores can share one history, the way the JDBC stores share one table. */
     public InMemoryAnalysisStore(Clock clock, InMemoryWorkflowHistory history) {
-<<<<<<< HEAD
         this(clock, history, null);
     }
 
@@ -60,10 +56,6 @@ public class InMemoryAnalysisStore implements AnalysisStore {
         if (!leases.isHeld(lease)) {
             throw new LeaseLostException(lease.key());
         }
-=======
-        this.clock = clock;
-        this.history = history;
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     }
 
     public InMemoryWorkflowHistory history() {
@@ -130,7 +122,6 @@ public class InMemoryAnalysisStore implements AnalysisStore {
     }
 
     @Override
-<<<<<<< HEAD
     public void markRunning(long id) {
         markRunning(id, null);
     }
@@ -138,9 +129,6 @@ public class InMemoryAnalysisStore implements AnalysisStore {
     @Override
     public synchronized void markRunning(long id, Lease lease) {
         requireHeld(lease);
-=======
-    public synchronized void markRunning(long id) {
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         RunRecord r = require(id);
         move(id, r.status(), RunStatus.RUNNING, null);
         runs.put(id, copy(r, RunStatus.RUNNING, null, r.compareBaseSha(), r.changedFiles(), r.changedMethods(),
@@ -155,7 +143,6 @@ public class InMemoryAnalysisStore implements AnalysisStore {
     }
 
     @Override
-<<<<<<< HEAD
     public void complete(long id, CommitImpact impact) {
         complete(id, impact, null);
     }
@@ -163,9 +150,6 @@ public class InMemoryAnalysisStore implements AnalysisStore {
     @Override
     public synchronized void complete(long id, CommitImpact impact, Lease lease) {
         requireHeld(lease);
-=======
-    public synchronized void complete(long id, CommitImpact impact) {
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         RunRecord r = require(id);
         move(id, r.status(), RunStatus.COMPLETED, null);
         changed.put(id, List.copyOf(impact.changes().methods()));
@@ -176,7 +160,6 @@ public class InMemoryAnalysisStore implements AnalysisStore {
     }
 
     @Override
-<<<<<<< HEAD
     public void fail(long id, String message) {
         fail(id, message, null);
     }
@@ -184,9 +167,6 @@ public class InMemoryAnalysisStore implements AnalysisStore {
     @Override
     public synchronized void fail(long id, String message, Lease lease) {
         requireHeld(lease);
-=======
-    public synchronized void fail(long id, String message) {
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         RunRecord r = require(id);
         move(id, r.status(), RunStatus.FAILED, message);
         runs.put(id, copy(r, RunStatus.FAILED, message, r.compareBaseSha(), 0, 0, 0, "", r.startedAt(), clock.instant()));
@@ -226,7 +206,6 @@ public class InMemoryAnalysisStore implements AnalysisStore {
     }
 
     @Override
-<<<<<<< HEAD
     public synchronized List<RunRecord> running(int limit) {
         return runs.values().stream().filter(r -> r.status() == RunStatus.RUNNING)
                 .sorted(java.util.Comparator.comparingLong(RunRecord::id)).limit(limit).toList();
@@ -245,8 +224,6 @@ public class InMemoryAnalysisStore implements AnalysisStore {
     }
 
     @Override
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     public synchronized List<Long> interruptRunningBefore(java.time.Instant cutoff, String message) {
         List<Long> ids = new ArrayList<>();
         for (RunRecord r : runs.values().stream().sorted(Comparator.comparingLong(RunRecord::id)).toList()) {
@@ -273,7 +250,6 @@ public class InMemoryAnalysisStore implements AnalysisStore {
         return new RunRecord(r.id(), r.deliveryId(), r.kind(), r.repository(), r.branch(), r.prNumber(), r.baseSha(),
                 compareBase, r.headSha(), status, error, files, changed, affected, warnings, r.createdAt(), started, finished);
     }
-<<<<<<< HEAD
 
     @Override
     public synchronized java.util.Map<String, Long> countByStatus() {
@@ -291,6 +267,4 @@ public class InMemoryAnalysisStore implements AnalysisStore {
                 .sorted(java.util.Comparator.comparingLong(RunRecord::id))
                 .limit(Math.max(limit, 0)).toList();
     }
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 }

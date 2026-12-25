@@ -6,11 +6,8 @@ import com.repoimpact.exec.TestOutcome;
 import com.repoimpact.github.WebhookEvent;
 import com.repoimpact.pr.GitHubApiException.Kind;
 import com.repoimpact.store.AnalysisStore;
-<<<<<<< HEAD
 import com.repoimpact.store.LeaseKeys;
 import com.repoimpact.workflow.LeaseKeeper;
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 import com.repoimpact.store.RunRecord;
 import com.repoimpact.store.RunStatus;
 import com.repoimpact.store.StoredReport;
@@ -91,7 +88,6 @@ public class PrCommentService {
     private final boolean enabled;
     private final Duration budget;
     private final Clock clock;
-<<<<<<< HEAD
     private volatile LeaseKeeper commentLeases;
     private volatile java.util.function.LongConsumer pause = PrCommentService::sleepQuietly;
 
@@ -115,8 +111,6 @@ public class PrCommentService {
             Thread.currentThread().interrupt();
         }
     }
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 
     public PrCommentService(AnalysisStore runs, TestImpactStore tia, TestExecutionStore executions, PrCommentStore states,
                             PullRequestCommentApi api, PrCommentRenderer renderer, Redactor redactor, boolean enabled,
@@ -200,7 +194,6 @@ public class PrCommentService {
         if (!acquire(lock, deadline)) {
             throw new GitHubApiException(Kind.TEMPORARY_FAILURE, "Another update of this pull request comment is in progress");
         }
-<<<<<<< HEAD
         LeaseKeeper.Held held = null;
         try {
             LeaseKeeper keeper = commentLeases;
@@ -216,16 +209,10 @@ public class PrCommentService {
             if (held != null) {
                 held.close();
             }
-=======
-        try {
-            return publishLocked(run, deadline);
-        } finally {
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             lock.unlock();
         }
     }
 
-<<<<<<< HEAD
     /** Takes the database lease of this pull request's comment, waiting for another instance until the budget is used. */
     private LeaseKeeper.Held acquireLease(LeaseKeeper keeper, RunRecord run, Deadline deadline) {
         String key = LeaseKeys.comment(run.repository(), run.prNumber());
@@ -246,8 +233,6 @@ public class PrCommentService {
         }
     }
 
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     private static boolean acquire(ReentrantLock lock, Deadline deadline) {
         try {
             return lock.tryLock(Math.max(1, deadline.remainingMillis()), TimeUnit.MILLISECONDS);

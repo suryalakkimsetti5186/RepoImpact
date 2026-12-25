@@ -203,7 +203,6 @@ class PendingRunDispatcherTest {
         assertTrue(sources.find("d1").orElseThrow().known(), "the source survived for the execution decision");
         assertTrue(lostWithTheProcess.size() == 1);
     }
-<<<<<<< HEAD
 
     @Test
     void stalePendingRunsAreHandedOverAgainOnlyWhenIdleAndNeverFailed() {
@@ -231,6 +230,4 @@ class PendingRunDispatcherTest {
         assertEquals(0, d.redispatchStale(T0.plusSeconds(100), () -> true));
         assertEquals(RunStatus.PENDING, store.find(id).orElseThrow().status());
     }
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 }

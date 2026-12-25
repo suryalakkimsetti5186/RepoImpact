@@ -167,7 +167,6 @@ public class JdbcTestExecutionStore implements TestExecutionStore {
 
     @Override
     public boolean markRunning(long runId) {
-<<<<<<< HEAD
         return markRunning(runId, null);
     }
 
@@ -177,9 +176,6 @@ public class JdbcTestExecutionStore implements TestExecutionStore {
             if (lease != null) {
                 JdbcLeaseStore.requireHeld(c, lease); // lock order: lease, then run
             }
-=======
-        return inTransaction("Could not start test execution " + runId, c -> {
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             if (!lockedStatusIs(c, runId, ExecutionStatus.QUEUED)) {
                 return false;
             }
@@ -212,24 +208,18 @@ public class JdbcTestExecutionStore implements TestExecutionStore {
 
     @Override
     public boolean finish(long runId, ExecutionFinish f, List<TestExecutionResult> results) {
-<<<<<<< HEAD
         return finish(runId, f, results, null);
     }
 
     @Override
     public boolean finish(long runId, ExecutionFinish f, List<TestExecutionResult> results, Lease lease) {
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         try (Connection c = dataSource.getConnection()) {
             boolean autoCommit = c.getAutoCommit();
             c.setAutoCommit(false);
             try {
-<<<<<<< HEAD
                 if (lease != null) {
                     JdbcLeaseStore.requireHeld(c, lease); // lock order: lease, then run
                 }
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
                 Optional<ExecutionStatus> current = lockedStatus(c, runId);
                 if (current.isEmpty() || !current.get().isActive()) {
                     c.rollback();
@@ -313,7 +303,6 @@ public class JdbcTestExecutionStore implements TestExecutionStore {
     }
 
     @Override
-<<<<<<< HEAD
     public List<TestExecutionRun> active(int limit) {
         List<TestExecutionRun> out = new ArrayList<>();
         try (Connection c = dataSource.getConnection();
@@ -355,8 +344,6 @@ public class JdbcTestExecutionStore implements TestExecutionStore {
     }
 
     @Override
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     public int interruptActive(String reason) {
         List<Long> ids = new ArrayList<>();
         try (Connection c = dataSource.getConnection();
@@ -480,7 +467,6 @@ public class JdbcTestExecutionStore implements TestExecutionStore {
             return ps.executeUpdate();
         }
     }
-<<<<<<< HEAD
 
     @Override
     public java.util.Map<String, Long> countByStatus() {
@@ -496,6 +482,4 @@ public class JdbcTestExecutionStore implements TestExecutionStore {
             throw new StoreException("Could not count runs by status", e);
         }
     }
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 }

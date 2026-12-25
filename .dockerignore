@@ -1,0 +1,14 @@
+target/
+.git/
+.idea/
+*.iml
+.env
+*.env
+!.env.example
+*.log
+workspace/
+evaluation/results/
+evaluation/datasets/real/
+*.zip
+scan-results/
+backups/

@@ -6,14 +6,11 @@ import com.repoimpact.github.RepositoryManager;
 import com.repoimpact.github.WebhookEvent;
 import com.repoimpact.impact.ImpactedMethod;
 import com.repoimpact.store.AnalysisStore;
-<<<<<<< HEAD
 import com.repoimpact.store.LeaseKeys;
 import com.repoimpact.store.RetryDecision;
 import com.repoimpact.store.RetryKind;
 import com.repoimpact.workflow.LeaseKeeper;
 import com.repoimpact.workflow.RetryCoordinator;
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 import com.repoimpact.store.RunRecord;
 import com.repoimpact.store.RunStatus;
 import com.repoimpact.store.StoredReport;
@@ -61,7 +58,6 @@ public class TestImpactRunner {
     private final Executor executor;
     private final HeadAnalysis analysis;
     private final Set<Long> inFlight = ConcurrentHashMap.newKeySet();
-<<<<<<< HEAD
     private volatile LeaseKeeper leases;
     private volatile RetryCoordinator retries;
 
@@ -81,8 +77,6 @@ public class TestImpactRunner {
     public void setLeases(LeaseKeeper leases) {
         this.leases = leases;
     }
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 
     public TestImpactRunner(AnalysisStore runs, TestImpactStore store, RepositoryManager repositories, Executor executor) {
         this(runs, store, repositories, executor, new TestImpactAnalyzer()::analyze);
@@ -139,7 +133,6 @@ public class TestImpactRunner {
         }
         String head = run.headSha();
         Path tmp = null;
-<<<<<<< HEAD
         LeaseKeeper.Held held = null;
         try {
             LeaseKeeper keeper = leases;
@@ -158,9 +151,6 @@ public class TestImpactRunner {
                 }
                 held = acquired.get();
             }
-=======
-        try {
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             store.markRunning(runId, head);
             Path repo = mirror != null ? mirror : repositories.prepare(eventOf(run)).repo();
             StoredReport phase4 = runs.report(runId).orElseThrow(() -> new IllegalStateException("Phase 4 report is missing"));
@@ -168,7 +158,6 @@ public class TestImpactRunner {
             Git.exportTree(repo, head, tmp);
             TestImpactReport report = analysis.analyze(tmp, phase4.changedMethods(), phase4.affectedMethods());
             store.complete(runId, head, report);
-<<<<<<< HEAD
             RetryCoordinator coordinator = retries;
             if (coordinator != null) {
                 coordinator.succeeded(RetryKind.TEST_IMPACT, runId);
@@ -182,11 +171,6 @@ public class TestImpactRunner {
                 if (decision != null) {
                     coordinator.commit(RetryKind.TEST_IMPACT, runId, decision, held == null ? null : held.lease());
                 }
-=======
-        } catch (Exception | StackOverflowError e) {
-            try {
-                store.fail(runId, head, e.getClass().getSimpleName() + (e.getMessage() == null ? "" : ": " + e.getMessage()));
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             } catch (RuntimeException storeFailure) {
                 System.err.println("Could not record failure of test impact analysis " + runId + ": " + storeFailure.getMessage());
             }
@@ -194,12 +178,9 @@ public class TestImpactRunner {
             if (tmp != null) {
                 deleteQuietly(tmp);
             }
-<<<<<<< HEAD
             if (held != null) {
                 held.close();
             }
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             inFlight.remove(runId);
         }
     }

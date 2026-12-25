@@ -61,7 +61,6 @@ public class PendingRunDispatcher {
         return started;
     }
 
-<<<<<<< HEAD
     /**
      * Hands PENDING runs created before {@code cutoff} to the workers again, but only while {@code idle} says the queue has
      * room. A run is left PENDING when its worker died between claiming it and starting it, or when the claim was
@@ -88,10 +87,6 @@ public class PendingRunDispatcher {
 
     /** The event that produced a run: everything the analysis needs; the pull request action is not needed. */
     public static WebhookEvent eventOf(RunRecord run) {
-=======
-    /** The event that produced a run: everything the analysis needs; the pull request action is not needed. */
-    static WebhookEvent eventOf(RunRecord run) {
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         return new WebhookEvent(run.kind(), run.repository(), run.branch(), run.baseSha(), run.headSha(), run.prNumber(),
                 null, run.deliveryId());
     }

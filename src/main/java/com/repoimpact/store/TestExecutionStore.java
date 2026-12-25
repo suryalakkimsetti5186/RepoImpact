@@ -29,7 +29,6 @@ public interface TestExecutionStore {
      */
     boolean cancel(long runId, String reason);
 
-<<<<<<< HEAD
     /** Fenced {@link #markRunning(long)}: throws {@link LeaseLostException}, writing nothing, when {@code lease} is not valid and owned by the caller. A null lease means no fencing. */
     boolean markRunning(long runId, Lease lease);
 
@@ -42,8 +41,6 @@ public interface TestExecutionStore {
     /** Moves one QUEUED or RUNNING run to INTERRUPTED. Returns false when it is in any other status. */
     boolean interrupt(long runId, String reason);
 
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
     /**
      * Ends an active run and stores its per-test results in one step. False (and no change) when the run is not
      * active: a final status is never overwritten.
@@ -55,10 +52,7 @@ public interface TestExecutionStore {
 
     /** Startup recovery: every QUEUED or RUNNING run becomes INTERRUPTED. Returns how many were changed. */
     int interruptActive(String reason);
-<<<<<<< HEAD
 
     /** Phase 7.5d: how many runs are in each status (only statuses that occur appear). For operational metrics. */
     java.util.Map<String, Long> countByStatus();
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 }

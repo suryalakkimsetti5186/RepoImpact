@@ -97,6 +97,9 @@ public final class AppProcess implements AutoCloseable {
         cfg.put("GITHUB_TOKEN", "");
         cfg.put("REPOIMPACT_EXECUTION_ENABLED", "false");
         cfg.put("REPOIMPACT_COMMENTS_ENABLED", "false");
+        // Phase 8: the start-up GitHub network check is switched off here (the ITs use fake tokens and a fake API).
+        // Database, administrator and webhook checks still run on every start.
+        cfg.put("REPOIMPACT_STARTUP_CHECK_GITHUB", "false");
         cfg.putAll(extra);
         env.putAll(cfg);
         pb.redirectErrorStream(true).redirectOutput(log.toFile());

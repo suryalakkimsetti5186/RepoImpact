@@ -99,7 +99,6 @@ public final class DockerSandbox implements ExecutionSandbox {
 
     @Override
     public int removeLeftovers() {
-<<<<<<< HEAD
         return removeListed(commands.listLeftovers());
     }
 
@@ -111,10 +110,6 @@ public final class DockerSandbox implements ExecutionSandbox {
     private int removeListed(List<String> listCommand) {
         try {
             Process p = launcher.start(listCommand);
-=======
-        try {
-            Process p = launcher.start(commands.listLeftovers());
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
             p.getOutputStream().close();
             BoundedSinks.Head out = new BoundedSinks.Head(65_536);
             Thread reader = BoundedSinks.drain(p.getInputStream(), out, "docker-ps-out");
@@ -167,7 +162,6 @@ public final class DockerSandbox implements ExecutionSandbox {
     }
 
     private void quietly(List<String> command) {
-<<<<<<< HEAD
         // an interrupted caller (application shutdown) must still get its container killed and removed: the
         // interrupt flag would make waitFor return at once and abandon the cleanup half-way
         boolean wasInterrupted = Thread.interrupted();
@@ -181,8 +175,6 @@ public final class DockerSandbox implements ExecutionSandbox {
     }
 
     private void quietlyUninterrupted(List<String> command) {
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         try {
             Process p = launcher.start(command);
             p.getOutputStream().close();

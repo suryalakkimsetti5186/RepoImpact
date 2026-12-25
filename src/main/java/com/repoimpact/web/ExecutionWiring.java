@@ -16,10 +16,7 @@ import com.repoimpact.store.JdbcTestExecutionStore;
 import com.repoimpact.store.TestExecutionStore;
 import com.repoimpact.store.TestImpactStore;
 import org.springframework.beans.factory.annotation.Value;
-<<<<<<< HEAD
 import org.springframework.beans.factory.ObjectProvider;
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -67,13 +64,9 @@ public class ExecutionWiring {
             @Value("${repoimpact.execution.mirror-url:}") String mirrorUrl,
             @Value("${repoimpact.execution.docker-binary:}") String dockerBinary,
             @Value("${repoimpact.execution.runtime:}") String runtime,
-<<<<<<< HEAD
             @Value("${repoimpact.execution.timeout-minutes:10}") int timeoutMinutes,
             ObjectProvider<com.repoimpact.workflow.LeaseKeeper> leases,
             ObjectProvider<com.repoimpact.workflow.RetryCoordinator> retries) {
-=======
-            @Value("${repoimpact.execution.timeout-minutes:10}") int timeoutMinutes) {
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         ExecutionForkPolicy.validate(forkPolicy);
         TestExecutionRunner.Engine engine = null;
         if (enabled) {
@@ -91,7 +84,6 @@ public class ExecutionWiring {
                 // The head repository comes from the stored webhook source; unknown or different means fork: not executed.
                 new SourceHeadResolver(sources), redactor, Math.max(1, concurrency) + Math.max(0, queueCapacity), null);
         runner.supersededWhen(new com.repoimpact.exec.AnalysisSupersession(analyses));
-<<<<<<< HEAD
         com.repoimpact.workflow.LeaseKeeper keeper = leases.getIfAvailable();
         runner.setLeases(keeper);
         runner.setRetries(retries.getIfAvailable());
@@ -100,9 +92,6 @@ public class ExecutionWiring {
             // labelled container removed. With leases on, LeaseWiring recovers only expired runs, one at a time.
             runner.recoverStale();
         }
-=======
-        runner.recoverStale();
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
         return runner;
     }
 }

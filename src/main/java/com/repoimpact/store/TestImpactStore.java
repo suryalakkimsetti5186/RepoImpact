@@ -25,7 +25,6 @@ public interface TestImpactStore {
 
     /** The stored results; empty until an analysis has completed. */
     Optional<TestImpactReport> report(long analysisId);
-<<<<<<< HEAD
 
     /** RUNNING test impact runs, oldest first, for lease-based recovery. */
     java.util.List<TiaRun> running(int limit);
@@ -35,6 +34,4 @@ public interface TestImpactStore {
 
     /** Phase 7.5d: how many test impact runs are in each status (only statuses that occur appear). */
     java.util.Map<String, Long> countByStatus();
-=======
->>>>>>> 2ff6c7873a65302058ac056040bf493c7cace768
 }

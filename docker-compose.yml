@@ -1,0 +1,56 @@
+# RepoImpact: application + MySQL 8.4.
+# Usage: copy .env.example to .env, fill in the REQUIRED values, then `docker compose up -d --build`.
+# Test execution stays disabled and the Docker socket is NOT mounted into the application.
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: repoimpact
+      MYSQL_USER: ${REPOIMPACT_DB_USER:?set REPOIMPACT_DB_USER in .env}
+      MYSQL_PASSWORD: ${REPOIMPACT_DB_PASSWORD:?set REPOIMPACT_DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+    # Phase 9: effective on every Compose version that supports `up` (service-level keys, not swarm-only deploy.*).
+    # Override in .env: REPOIMPACT_DB_MEM_LIMIT, REPOIMPACT_DB_CPUS. Verify with: docker inspect <container> (HostConfig.Memory, NanoCpus)
+    mem_limit: ${REPOIMPACT_DB_MEM_LIMIT:-1g}
+    cpus: ${REPOIMPACT_DB_CPUS:-1.0}
+    logging: &log-rotation
+      driver: json-file
+      options:
+        max-size: ${REPOIMPACT_LOG_MAX_SIZE:-10m}
+        max-file: "${REPOIMPACT_LOG_MAX_FILES:-5}"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  app:
+    build: .
+    image: repoimpact/app:local
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      REPOIMPACT_DB_URL: jdbc:mysql://mysql:3306/repoimpact?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+      REPOIMPACT_WORKSPACE: /workspace
+      REPOIMPACT_EXECUTION_ENABLED: "false"
+    # Phase 9 limits. The JVM sizes its heap from the container limit (MaxRAMPercentage=75).
+    # Override in .env: REPOIMPACT_APP_MEM_LIMIT, REPOIMPACT_APP_CPUS.
+    mem_limit: ${REPOIMPACT_APP_MEM_LIMIT:-1536m}
+    cpus: ${REPOIMPACT_APP_CPUS:-2.0}
+    logging: *log-rotation
+    ports:
+      - "${REPOIMPACT_HTTP_PORT:-8080}:8080"
+    volumes:
+      - workspace:/workspace
+
+volumes:
+  mysql-data:
+  workspace:
