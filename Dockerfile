@@ -1,4 +1,3 @@
-
 # syntax=docker/dockerfile:1
 # RepoImpact application image.
 
@@ -44,6 +43,9 @@ RUN apt-get update \
  && useradd --system --uid 10001 --gid repoimpact --home-dir /app --shell /usr/sbin/nologin repoimpact \
  && mkdir -p /app /workspace \
  && chown -R repoimpact:repoimpact /app /workspace
+
+# Diagnostic: print Git version during Docker build.
+RUN git --version
 
 WORKDIR /app
 COPY --from=build --chown=repoimpact:repoimpact /build/app.jar /app/app.jar
