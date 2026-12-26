@@ -69,6 +69,10 @@ public final class Git {
             ProcessBuilder pb = new ProcessBuilder(cmd).redirectError(errFile.toFile());
             pb.environment().put("GIT_TERMINAL_PROMPT", "0");
             pb.environment().putAll(env);
+System.out.println("GIT_CHILD_AUTH_CONFIG_PRESENT="
+        + (pb.environment().containsKey("GIT_CONFIG_COUNT")
+        && pb.environment().containsKey("GIT_CONFIG_KEY_0")
+        && pb.environment().containsKey("GIT_CONFIG_VALUE_0")));
             if (workDir != null) {
                 pb.directory(workDir.toFile());
             }
