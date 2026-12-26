@@ -1,3 +1,4 @@
+
 package com.repoimpact.git;
 
 import java.io.IOException;
@@ -12,8 +13,10 @@ import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
 /**
- * Thin wrapper around the {@code git} command line. Revisions come from outside (webhooks, users),
- * so they are validated before they reach a command: no option-looking values, no shell involved.
+ * Thin wrapper around the {@code git} command line. Revisions come from outside
+ * (webhooks, users),
+ * so they are validated before they reach a command: no option-looking values,
+ * no shell involved.
  */
 public final class Git {
 
@@ -35,7 +38,10 @@ public final class Git {
         return run(repo, args, Map.of());
     }
 
-    /** Like {@link #run(Path, List)} with extra environment variables (for example credentials). */
+    /**
+     * Like {@link #run(Path, List)} with extra environment variables (for example
+     * credentials).
+     */
     public static String run(Path repo, List<String> args, Map<String, String> env) {
         List<String> cmd = new ArrayList<>(List.of("git", "-C", repo.toString(), "-c", "core.quotepath=false"));
         cmd.addAll(args);
@@ -43,8 +49,10 @@ public final class Git {
     }
 
     /**
-     * Clones {@code url} as a bare repository into {@code dest}. The url is built by the caller from
-     * validated parts; {@code ext::} transports are disabled so a url can never run a command.
+     * Clones {@code url} as a bare repository into {@code dest}. The url is built
+     * by the caller from
+     * validated parts; {@code ext::} transports are disabled so a url can never run
+     * a command.
      */
     public static void cloneBare(String url, Path dest, Map<String, String> env) {
         if (url == null || url.startsWith("-")) {
@@ -70,30 +78,33 @@ public final class Git {
             ProcessBuilder pb = new ProcessBuilder(cmd).redirectError(errFile.toFile());
             pb.environment().put("GIT_TERMINAL_PROMPT", "0");
             pb.environment().putAll(env);
-System.out.println("GIT_CHILD_AUTH_CONFIG_PRESENT="
-        + (pb.environment().containsKey("GIT_CONFIG_COUNT")
-        && pb.environment().containsKey("GIT_CONFIG_KEY_0")
-        && pb.environment().containsKey("GIT_CONFIG_VALUE_0")));
-String authValue = pb.environment().get("GIT_CONFIG_VALUE_0");
-boolean headerValid = authValue != null
-        && authValue.startsWith("AUTHORIZATION: basic ");
 
-boolean usernameValid = false;
-if (headerValid) {
-    try {
-        String decoded = new String(
-                Base64.getDecoder().decode(authValue.substring(
-                        "AUTHORIZATION: basic ".length())),
-                StandardCharsets.UTF_8);
-        usernameValid = decoded.startsWith("x-access-token:")
-                && decoded.length() > "x-access-token:".length();
-    } catch (IllegalArgumentException ignored) {
-        usernameValid = false;
-    }
-}
+            System.out.println("GIT_CHILD_AUTH_CONFIG_PRESENT="
+                    + (pb.environment().containsKey("GIT_CONFIG_COUNT")
+                            && pb.environment().containsKey("GIT_CONFIG_KEY_0")
+                            && pb.environment().containsKey("GIT_CONFIG_VALUE_0")));
 
-System.out.println("GIT_CHILD_AUTH_HEADER_VALID=" + headerValid);
-System.out.println("GIT_CHILD_AUTH_USERNAME_VALID=" + usernameValid);
+            String authValue = pb.environment().get("GIT_CONFIG_VALUE_0");
+            boolean headerValid = authValue != null
+                    && authValue.startsWith("AUTHORIZATION: basic ");
+
+            boolean usernameValid = false;
+            if (headerValid) {
+                try {
+                    String decoded = new String(
+                            Base64.getDecoder().decode(authValue.substring(
+                                    "AUTHORIZATION: basic ".length())),
+                            StandardCharsets.UTF_8);
+                    usernameValid = decoded.startsWith("suryalakkimsetti5186:")
+                            && decoded.length() > "suryalakkimsetti5186:".length();
+                } catch (IllegalArgumentException ignored) {
+                    usernameValid = false;
+                }
+            }
+
+            System.out.println("GIT_CHILD_AUTH_HEADER_VALID=" + headerValid);
+            System.out.println("GIT_CHILD_AUTH_USERNAME_VALID=" + usernameValid);
+
             if (workDir != null) {
                 pb.directory(workDir.toFile());
             }
@@ -131,7 +142,8 @@ System.out.println("GIT_CHILD_AUTH_USERNAME_VALID=" + usernameValid);
 
     /** Writes the files of {@code rev} (no .git folder) into {@code dest}. */
     public static void exportTree(Path repo, String rev, Path dest) {
-        ProcessBuilder archive = new ProcessBuilder("git", "-C", repo.toString(), "archive", "--format=tar", checkRev(rev))
+        ProcessBuilder archive = new ProcessBuilder("git", "-C", repo.toString(), "archive", "--format=tar",
+                checkRev(rev))
                 .redirectError(ProcessBuilder.Redirect.DISCARD);
         ProcessBuilder tar = new ProcessBuilder("tar", "-x", "-C", dest.toString())
                 .redirectOutput(ProcessBuilder.Redirect.DISCARD)
