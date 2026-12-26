@@ -21,14 +21,11 @@ RUN printf '%s\n' \
     '</settings>' > /root/.m2/settings.xml
 
 COPY pom.xml .
-RUN --mount=type=cache,target=/root/.m2/repository \
-    mvn -B -q dependency:go-offline
-
 COPY src ./src
 
 # Package without rerunning unit tests.
 RUN --mount=type=cache,target=/root/.m2/repository \
-    mvn -B -q -DskipTests package \
+    mvn -B -q -Dmaven.test.skip=true package \
     && cp target/repoimpact-*.jar /build/app.jar
 
 # ---- runtime stage ----

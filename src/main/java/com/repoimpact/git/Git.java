@@ -1,6 +1,7 @@
 package com.repoimpact.git;
 
 import java.io.IOException;
+import java.util.Base64;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -73,6 +74,26 @@ System.out.println("GIT_CHILD_AUTH_CONFIG_PRESENT="
         + (pb.environment().containsKey("GIT_CONFIG_COUNT")
         && pb.environment().containsKey("GIT_CONFIG_KEY_0")
         && pb.environment().containsKey("GIT_CONFIG_VALUE_0")));
+String authValue = pb.environment().get("GIT_CONFIG_VALUE_0");
+boolean headerValid = authValue != null
+        && authValue.startsWith("AUTHORIZATION: basic ");
+
+boolean usernameValid = false;
+if (headerValid) {
+    try {
+        String decoded = new String(
+                Base64.getDecoder().decode(authValue.substring(
+                        "AUTHORIZATION: basic ".length())),
+                StandardCharsets.UTF_8);
+        usernameValid = decoded.startsWith("x-access-token:")
+                && decoded.length() > "x-access-token:".length();
+    } catch (IllegalArgumentException ignored) {
+        usernameValid = false;
+    }
+}
+
+System.out.println("GIT_CHILD_AUTH_HEADER_VALID=" + headerValid);
+System.out.println("GIT_CHILD_AUTH_USERNAME_VALID=" + usernameValid);
             if (workDir != null) {
                 pb.directory(workDir.toFile());
             }
