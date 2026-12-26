@@ -41,6 +41,7 @@ public class RepositoryManager {
         this.workspace = workspace.toAbsolutePath().normalize();
         this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
         this.token = token == null ? "" : token;
+System.out.println("REPO_MANAGER_GITHUB_TOKEN_PRESENT=" + !this.token.isBlank());
     }
 
     /**
