@@ -41,7 +41,7 @@ public class RepositoryManager {
         this.workspace = workspace.toAbsolutePath().normalize();
         this.baseUrl = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
         this.token = token == null ? "" : token;
-System.out.println("REPO_MANAGER_GITHUB_TOKEN_PRESENT=" + !this.token.isBlank());
+        System.out.println("REPO_MANAGER_GITHUB_TOKEN_PRESENT=" + !this.token.isBlank());
     }
 
     /**
@@ -120,7 +120,8 @@ System.out.println("REPO_MANAGER_GITHUB_TOKEN_PRESENT=" + !this.token.isBlank())
         if (token.isBlank() || !baseUrl.startsWith("https://")) {
             return Map.of();
         }
-        String credentials = Base64.getEncoder().encodeToString(("x-access-token:" + token).getBytes(StandardCharsets.UTF_8));
+        String credentials = Base64.getEncoder().encodeToString(
+                ("suryalakkimsetti5186:" + token).getBytes(StandardCharsets.UTF_8));
         return Map.of(
                 "GIT_CONFIG_COUNT", "1",
                 "GIT_CONFIG_KEY_0", "http." + baseUrl + "/.extraheader",
