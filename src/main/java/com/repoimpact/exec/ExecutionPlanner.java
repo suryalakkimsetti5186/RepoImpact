@@ -82,6 +82,7 @@ public final class ExecutionPlanner {
         args.add("-Dsurefire.failIfNoSpecifiedTests=false");
         args.add("-DfailIfNoTests=false");
         args.add("-fae");
+        args.add("test");
         return ExecutionPlan.ready(tool, args, new ArrayList<>(modules), selected);
     }
 

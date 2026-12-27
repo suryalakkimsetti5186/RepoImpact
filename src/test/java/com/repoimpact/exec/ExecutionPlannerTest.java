@@ -40,7 +40,7 @@ class ExecutionPlannerTest {
         assertNull(p.status());
         assertEquals(ExecutionPlan.BuildTool.MAVEN, p.buildTool());
         assertEquals(List.of("-Dtest=a.BTest#one+two,a.CTest#x", "-Dsurefire.failIfNoSpecifiedTests=false",
-                "-DfailIfNoTests=false", "-fae"), p.arguments());
+                "-DfailIfNoTests=false", "-fae", "test"), p.arguments());
     }
 
     @Test

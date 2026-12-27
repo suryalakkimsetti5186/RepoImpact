@@ -23,6 +23,7 @@ if ! unzip -q -o /tmp/tree.zip -d /work 1>&2; then
 fi
 rm -f /tmp/tree.zip
 cd /work || exit 98
+export MAVEN_OPTS="${MAVEN_OPTS:-} -Djansi.tmpdir=/work"
 
 LOCAL=/home/runner/.m2/repository
 mkdir -p "$LOCAL"

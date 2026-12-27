@@ -13,13 +13,13 @@ VOLUME="$1"; SRC="$2"; shift 2
 IMAGE="${REPOIMPACT_IMAGE:-repoimpact/runner:1.0.0}"
 docker volume create "$VOLUME" >/dev/null
 docker run --rm --pull never \
-  --cap-drop ALL --security-opt no-new-privileges --memory 4g --pids-limit 512 \
+  --cap-drop ALL --cap-add CHOWN --cap-add DAC_OVERRIDE --cap-add FOWNER --security-opt no-new-privileges --memory 4g --pids-limit 512 \
   -v "$VOLUME":/m2-cache \
   -v "$SRC":/src:ro \
   --user 0:0 --entrypoint /bin/sh "$IMAGE" -c '
     set -e
-    mkdir -p /work && cp -a /src/. /work/ && cd /work
-    mvn -B -ntp -Dmaven.repo.local=/m2-cache '"$*"' test || true
+    mkdir -p /work && cp -R /src/. /work/ && cd /work
+    mvn -B -ntp -Dmaven.repo.local=/m2-cache '"$*"' test
     chown -R 10001:10001 /m2-cache
   '
 echo "cache volume $VOLUME populated"
