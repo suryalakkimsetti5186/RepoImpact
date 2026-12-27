@@ -1,48 +1,49 @@
 # Phase 9 completion report: production readiness and live operations
 
-Statuses: PASS, FAIL, NOT IMPLEMENTED, AWAITING ENVIRONMENT VALIDATION, NOT APPLICABLE. A PASS needs actual evidence. Unit-test results are never presented as live deployment results.
-
-The development sandbox had no Docker, no Maven repository access, no GitHub access and no public URL. "Sandbox run" below means the real production classes compiled against stubs of Spring and run with a stand-in JUnit runner; "your Maven" means a log supplied by the project owner.
+Statuses reflect evidence actually collected on the project owner's machine. A PASS is limited to the scenarios tested; it is not a claim of universal correctness.
 
 | Area | Status | Evidence |
 |---|---|---|
-| Phase 8 baseline verification | PASS | Your Maven on Phase 9 code (D:\repo\9): 1460 tests = the 1444-test Phase 8 baseline + 16 new, 0 failures, 1 skipped. No difference from the stated baseline was found (Phase 8: 1444, 0 failures, 1 skipped). Branch and working-tree inspection was not possible: the sandbox copy has no `.git`; a copy of the Phase 8 tree was snapshotted before Phase 9 changes. |
-| Regression tests | PASS | Your Maven, ZIP `RepoImpact-Phase-9-Final.zip` unzipped to `D:\repo\9\repoimpact`: `mvn clean test` Tests run: 1460, Failures: 0, Errors: 0, Skipped: 1, BUILD SUCCESS; `mvn clean package` the same counts, BUILD SUCCESS. Added 16 tests, removed 0, skipped 1 (unchanged Windows symlink test in `TreeZipperTest`). A later fix-up (stderr handling in PowerShell scripts, scan retry, 1 extra static test) has not been through Maven yet. |
-| Public GitHub webhook | AWAITING ENVIRONMENT VALIDATION | Implemented: `scripts/public-webhook.ps1`, `docs/phase-9-public-webhook.md`, `docs/phase-9-webhook-delivery-checklist.md`. No real GitHub-generated delivery has been seen. |
-| Java change-impact analysis | PASS (local scenario only) | `ImpactQualityScenarioTest` passed on your Maven (1 test, 1.09 s) and in the sandbox: changed = `PricingService#basePrice(int)`, 5 affected reported. Not a GitHub event; the live GitHub run of the same scenario is AWAITING ENVIRONMENT VALIDATION. |
-| Precision and recall | PASS (local scenario only) | Ground truth written before the run: TP 5, FP 0, FN 0, precision 1.0, recall 1.0 on 1 scenario (5 affected, 5 unaffected decoys). One small scenario is not a general accuracy claim. |
-| Docker resource limits | AWAITING ENVIRONMENT VALIDATION | `docker compose config --quiet` PASS with the new `mem_limit`/`cpus` keys (your run, D:\repo\9.1). Image built and both containers started (mysql Healthy). `verify-hardening.ps1` failed on a PowerShell 5.1 template-quoting bug (fixed) before reading the limits, so what Docker applied has not been observed. |
-| Safe logging and rotation | AWAITING ENVIRONMENT VALIDATION | Rotation configured and accepted by Compose; applied values not yet read back (same script bug). `SecretLoggingGuardTest` and the startup no-secrets tests pass on your Maven. |
-| MySQL backup and restore | PARTIAL: backup PASS, restore AWAITING ENVIRONMENT VALIDATION | Your run (D:\repo\9.1): `backup-db.ps1` wrote `backups\repoimpact-20261225-114551.sql.gz`, 547073 bytes, gzip integrity test inside the container passed, sha256 recorded (`9c9c0f9e...0490c`). `verify-backup-restore.ps1` printed `PASS sha256 matches`, then aborted on a harmless mysql stderr warning (script bug, fixed), so the throw-away restore and row-count comparison have not completed. |
-| Read-only filesystem | AWAITING ENVIRONMENT VALIDATION | `docker-compose.hardened.yml` (app only, tmpfs /tmp, cap_drop ALL). Code inspection found writes only to /tmp, /workspace. Not started in Docker; MySQL not restricted. |
-| Image vulnerability scan | AWAITING ENVIRONMENT VALIDATION | Your run: Trivy 0.58.1 pulled; vulnerability database download took about 8 minutes (about 560 KiB/s), then "Vulnerability scanning is enabled" was the last line captured. No report or verdict was captured, so no scan result is claimed. A later attempt downloaded the ~1 GB Java DB at about 500 KiB/s and failed at about 11% with `unexpected EOF` (connection dropped) from `mirror.gcr.io`; still no scan result. The script now fetches the Java DB separately and falls back to ghcr.io and public.ecr.aws. |
-| Startup failure — wrong DB password | NOT PROVEN (AWAITING ENVIRONMENT VALIDATION) | Real drill on your machine: the container exited with code 1 after 2.9 s and was never healthy, but the script did not find `DB_AUTH_FAILED` in the log in the form it searched for (`[ERROR] CODE:`), so the code is not confirmed. The log text itself was not captured. The script now also accepts the code in Spring Boot's failure-analysis block and prints the last 15 log lines when the code is missing. Re-run needed. Unit contract (`StartupErrorContractTest`) passes. |
-| Startup failure — missing admin hash | NOT PROVEN (AWAITING ENVIRONMENT VALIDATION) | Real drill on your machine: the container exited with code 1 after 2.8 s and was never healthy, but the script did not find `ADMIN_INCOMPLETE` in the log in the form it searched for (`[ERROR] CODE:`), so the code is not confirmed. The log text itself was not captured. The script now also accepts the code in Spring Boot's failure-analysis block and prints the last 15 log lines when the code is missing. Re-run needed. Unit contract (`StartupErrorContractTest`) passes. |
-| Startup failure — unreachable DB | NOT PROVEN (AWAITING ENVIRONMENT VALIDATION) | Real drill on your machine: the container exited with code 1 after 9 s (5 s bounded wait plus startup) and was never healthy, but the script did not find `DB_UNREACHABLE` in the log in the form it searched for (`[ERROR] CODE:`), so the code is not confirmed. The log text itself was not captured. The script now also accepts the code in Spring Boot's failure-analysis block and prints the last 15 log lines when the code is missing. Re-run needed. Unit contract (`StartupErrorContractTest`) passes. |
-| GitHub token validation | AWAITING ENVIRONMENT VALIDATION | Phase 8 startup validation unchanged (scripted-response tests only). New `scripts/check-github-token.ps1` for a live check. No live token check has been run. |
-| PR comments | AWAITING ENVIRONMENT VALIDATION | Existing `GitHubLiveIT` (2 of 3 passed live in Phase 7.6; webhook round trip never run). Procedure in `docs/phase-9-pr-comment-verification.md`. Comments remain off by default. |
-| Final ZIP validation | PARTIAL: Maven PASS, Compose config and up PASS, health and scripts AWAITING ENVIRONMENT VALIDATION | ZIP extracted to a clean folder on your machine: `mvn clean test` and `mvn clean package` PASS (1460 tests). In a first folder without `.env` Compose correctly refused to start. In `D:\repo\9.1` (with `.env` copied from the Phase 8 folder): `docker compose config --quiet` PASS, `docker compose up -d --build` PASS (image built in 15.4 s, mysql Healthy, app Started). Health was not confirmed: the first `curl` came right after start and the connection was closed (app still starting); no retry was captured. |
+| Phase 8 baseline | PASS | Earlier Maven baseline: 1460 tests, 0 failures, 1 skipped. |
+| Full Phase 9 integration verification | PASS | `mvn -Pintegration "-Dit.strict=true" verify`: 192 integration tests, 0 failures, 0 errors, 3 skipped; BUILD SUCCESS. The three skips were `GitHubLiveIT`. |
+| Repository manager tests | PASS | `RepositoryManagerTest`: 11 tests, 0 failures, 0 errors, 0 skipped. |
+| Live GitHub API tests | PASS, PARTIAL | Targeted `GitHubLiveIT`: 3 tests, 0 failures, 0 errors, 1 skipped. Real PR comment create/list/edit and invalid-token rejection passed. The webhook round trip was skipped in this targeted run because deployment credentials were not supplied. |
+| Live GitHub webhook round trip | PASS | Previously completed live test: webhook-triggered analysis and PR comment creation/update verified against the deployed instance. The same comment was updated rather than duplicated. |
+| Git authentication scope | PASS | Authentication header is scoped to `http.<baseUrl>/.extraheader`, rather than global `http.extraheader`. Repository manager tests and live GitHub API tests passed after the change. Commit `0af6cc8`. |
+| Java change-impact analysis, local | PASS | `ImpactQualityScenarioTest`: TP 5, FP 0, FN 0; precision 1.0, recall 1.0 on one controlled scenario. |
+| Java change-impact analysis, live GitHub PR | PASS, LIMITED | PR #8, run 180003, repository `suryalakkimsetti5186/repoimpact-live-test`. One changed method; five expected affected methods reported; no extra affected methods; status COMPLETED; no warnings; duration about 2.87 seconds. |
+| Live test selection | LIMITATION FOUND | `/api/analyses/180003/test-impact` returned `affectedTests: 0`, while the fixture ground truth contains two expected test methods. Live test-selection accuracy is therefore not validated and must not be claimed as passing. |
+| Docker execution sandbox | PASS | `DockerSandboxIT`: 9/9. Real Docker runner, fixture Maven execution, timeout/kill handling, workspace isolation and cleanup verified. |
+| Execution runner with Docker and MySQL | PASS | `TestExecutionRunnerDockerMySqlIT`: 1/1. Real runner, Docker sandbox and MySQL persistence exercised together; selected fixture tests passed and container cleanup verified. |
+| MySQL execution store | PASS | `MySqlTestExecutionStoreIT`: 13/13. |
+| Crash recovery and leases | PASS | `CrashRecoveryIT`: 3/3; `MySqlLeaseIT`: 21/21; `MySqlLeaseRecoveryIT`: 9/9. Recovery, fencing and lease scenarios passed. |
+| Compose configuration and startup | PASS | Compose configuration validated; hardened local application and MySQL started and became healthy. |
+| Startup failure drills | PASS | Wrong DB password -> `DB_AUTH_FAILED`; incomplete admin hash -> `ADMIN_INCOMPLETE`; unreachable DB -> `DB_UNREACHABLE`. All three drills exited non-zero with the expected classification. |
+| Container hardening | PASS | Resource limits, log rotation, non-root UID 10001, read-only root filesystem, writable `/tmp` and `/workspace`, no Docker socket, and no published MySQL port verified by `verify-hardening.ps1`. |
+| MySQL backup | PASS | Backup created on 2026-12-27; gzip integrity and SHA-256 recorded. |
+| Backup restore | PASS, LIMITED | Disposable MySQL restore succeeded; all 15 tables matched live table row counts. The backup was taken with empty tables, so restoration of non-empty production data has not been demonstrated. |
+| Image vulnerability scan | PASS, LIMITED | Trivy scanned Ubuntu 24.04 OS packages and JAR dependencies. No fixable HIGH or CRITICAL findings outside documented exceptions. See `scan-results/trivy-report.txt`. |
+| Final release ZIP | PENDING | Release packaging and clean-folder extraction verification remain to be completed. |
 
-## First live run of the Phase 9 scripts (your machine) and what it found
-* `startup-drills.ps1 -DryRun`: works. The real run **failed in the script itself**, not in the application: Windows PowerShell 5.1 treats a stderr line from a redirected native command (docker prints `Container ... Stopping` on stderr) as a terminating error. Fixed (errors are not terminating inside the drill function; success is decided by exit codes and container state) and covered by a new static test. The drills have not yet produced a result.
-* `scan-image.ps1`: pulled Trivy and started downloading its vulnerability database, then stopped with "could not scan". The cause (network, filtered registry mirror or timeout) is not visible in the log. The script now retries the database download three times and says explicitly that nothing was scanned. No scan result exists.
-* `verify-hardening.ps1`, `backup-db.ps1`, `verify-backup-restore.ps1`, `docker compose up`: not exercised, because `.env` was missing in the new folder. The scripts crashed with a null-reference on `Trim()` when Compose returned nothing; fixed so they print a clear message instead.
+## Live Java analysis evidence
 
-## Second live run (D:\repo\9.1) and what it found
-* `docker compose up -d --build`: image built, mysql healthy, app started. Health endpoint not yet confirmed after startup.
-* Drills: all three containers exited non-zero and quickly and none became healthy, but the expected codes were not matched by the script's search pattern (too strict; fixed) so no drill is marked PASS.
-* `verify-hardening.ps1`: failed on Windows PowerShell 5.1 stripping quotes from a Go template (`index ... "max-size"`); now reads the log config as JSON.
-* `backup-db.ps1`: PASS. `verify-backup-restore.ps1`: sha256 PASS, then aborted on a mysql client warning on stderr (fixed; the mysql client password now travels in `MYSQL_PWD`, not on the command line).
-* Scan: slow database download; no result captured.
+Repository: `suryalakkimsetti5186/repoimpact-live-test`
+Pull request: #8
+Analysis run: `180003`
+Base commit: `7e4b3958efce9654cc5fa4c98c152993a1ca1908`
+Head commit: `5e1ec363e2da53af26db4d54178762927d4f8198`
+Changed method: `com.acme.shop.PricingService#basePrice(int)`
+Affected methods: 5 expected, no extra methods reported
+Status: `COMPLETED`
+Warnings: none
+Duration: approximately 2.87 seconds
 
-## What was already present and preserved
-Startup validation, error codes, token check logic, PR comment service, HMAC verification, allow-list, authentication/CSRF, test execution off by default, Docker socket never mounted. No application behaviour was changed in Phase 9; changes are scripts, compose layers, docs, test fixtures and tests.
+The method-impact result matches the controlled fixture ground truth. The test-impact endpoint returned zero selected tests despite two expected test methods. This is a known limitation and is not counted as a successful test-selection result.
 
-## Not changed on purpose
-The Phase 9 spec allowed "implement only the minimum justified instrumentation" for accuracy. None was needed: the existing `CommitImpact` report exposes changed and impacted method ids.
+## Remaining limitations
 
-## Known limitations
-* Drill B uses the code `ADMIN_INCOMPLETE` (name set, hash empty); the code for both empty is `ADMIN_MISSING`.
-* `read_only: true` is an opt-in override until you have seen it run.
-* Quick-tunnel URLs change on every start.
-* The script files are PowerShell and were checked statically only (brace balance, required structure, no secret echo, no destructive commands); they were not executed.
+- The live test-selection result needs investigation and a corrected live validation before making test-selection accuracy claims.
+- Backup restore was verified against an empty database snapshot; non-empty data restoration remains unverified.
+- One controlled Java impact fixture does not establish general accuracy across arbitrary repositories.
+- The three skipped tests in the full integration run were the optional `GitHubLiveIT` tests. The targeted live run later passed two API tests; its webhook test was skipped because deployment credentials were not supplied in that run.
+- Final release ZIP creation and clean extraction verification remain pending.

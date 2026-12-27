@@ -1,24 +1,24 @@
 | Project | Scenario | Tests | Truth | Selective sel/TP/FP/FN | Conservative sel/TP/FP/FN | Wrong HIGH | Wrong MEDIUM | ms |
 |---|---|---|---|---|---|---|---|---|
-| basic-layers | leaf-repository | 13 | 6 | 6/6/0/0 | 12/6/6/0 | 0 | 0 | 32 |
-| basic-layers | middle-service | 13 | 3 | 3/3/0/0 | 8/3/5/0 | 0 | 0 | 28 |
-| basic-layers | top-controller | 13 | 1 | 1/1/0/0 | 2/1/1/0 | 0 | 0 | 25 |
-| basic-layers | unreferenced-method | 13 | 0 | 0/0/0/0 | 3/0/3/0 | 0 | 0 | 24 |
-| basic-layers | two-changes | 13 | 4 | 4/4/0/0 | 8/4/4/0 | 0 | 0 | 23 |
-| dispatch-traps | circle-area | 8 | 1 | 2/1/1/0 | 5/1/4/0 | 0 | 1 | 14 |
-| dispatch-traps | square-area | 8 | 2 | 4/2/2/0 | 4/2/2/0 | 1 | 1 | 13 |
-| dispatch-traps | slow-branch | 8 | 1 | 2/1/1/0 | 4/1/3/0 | 1 | 0 | 15 |
-| dispatch-traps | reflective-hook | 8 | 1 | 0/0/0/1 | 2/1/1/0 | 0 | 0 | 16 |
-| dispatch-traps | unrelated | 8 | 1 | 1/1/0/0 | 1/1/0/0 | 0 | 0 | 19 |
-| junit4-legacy | deposit | 6 | 5 | 5/5/0/0 | 5/5/0/0 | 0 | 0 | 19 |
+| basic-layers | leaf-repository | 13 | 6 | 6/6/0/0 | 12/6/6/0 | 0 | 0 | 36 |
+| basic-layers | middle-service | 13 | 3 | 3/3/0/0 | 8/3/5/0 | 0 | 0 | 31 |
+| basic-layers | top-controller | 13 | 1 | 1/1/0/0 | 2/1/1/0 | 0 | 0 | 30 |
+| basic-layers | unreferenced-method | 13 | 0 | 0/0/0/0 | 3/0/3/0 | 0 | 0 | 28 |
+| basic-layers | two-changes | 13 | 4 | 4/4/0/0 | 8/4/4/0 | 0 | 0 | 30 |
+| dispatch-traps | circle-area | 8 | 1 | 2/1/1/0 | 5/1/4/0 | 0 | 1 | 21 |
+| dispatch-traps | square-area | 8 | 2 | 4/2/2/0 | 4/2/2/0 | 1 | 1 | 18 |
+| dispatch-traps | slow-branch | 8 | 1 | 2/1/1/0 | 4/1/3/0 | 1 | 0 | 18 |
+| dispatch-traps | reflective-hook | 8 | 1 | 0/0/0/1 | 2/1/1/0 | 0 | 0 | 23 |
+| dispatch-traps | unrelated | 8 | 1 | 1/1/0/0 | 1/1/0/0 | 0 | 0 | 27 |
+| junit4-legacy | deposit | 6 | 5 | 5/5/0/0 | 5/5/0/0 | 0 | 0 | 18 |
 | junit4-legacy | balance | 6 | 4 | 4/4/0/0 | 6/4/2/0 | 0 | 0 | 14 |
-| junit4-legacy | ledger-size | 6 | 2 | 2/2/0/0 | 2/2/0/0 | 0 | 0 | 15 |
-| junit4-legacy | interest | 6 | 1 | 1/1/0/0 | 1/1/0/0 | 0 | 0 | 14 |
-| lifecycle-fixtures | config-via-db | 8 | 4 | 4/4/0/0 | 4/4/0/0 | 0 | 0 | 16 |
-| lifecycle-fixtures | cache-clear | 8 | 2 | 2/2/0/0 | 2/2/0/0 | 0 | 0 | 14 |
-| lifecycle-fixtures | cache-size | 8 | 2 | 2/2/0/0 | 2/2/0/0 | 0 | 0 | 18 |
+| junit4-legacy | ledger-size | 6 | 2 | 2/2/0/0 | 2/2/0/0 | 0 | 0 | 13 |
+| junit4-legacy | interest | 6 | 1 | 1/1/0/0 | 1/1/0/0 | 0 | 0 | 13 |
+| lifecycle-fixtures | config-via-db | 8 | 4 | 4/4/0/0 | 4/4/0/0 | 0 | 0 | 15 |
+| lifecycle-fixtures | cache-clear | 8 | 2 | 2/2/0/0 | 2/2/0/0 | 0 | 0 | 13 |
+| lifecycle-fixtures | cache-size | 8 | 2 | 2/2/0/0 | 2/2/0/0 | 0 | 0 | 14 |
 | lifecycle-fixtures | db-query | 8 | 3 | 3/3/0/0 | 3/3/0/0 | 0 | 0 | 15 |
-| lifecycle-fixtures | audit-log | 8 | 2 | 2/2/0/0 | 2/2/0/0 | 0 | 0 | 23 |
+| lifecycle-fixtures | audit-log | 8 | 2 | 2/2/0/0 | 2/2/0/0 | 0 | 0 | 15 |
 
 **Selective** precision 91.7%, recall 97.8%, F1 94.6%, mean reduction 69.3% (44 TP, 4 FP, 1 FN)
 
