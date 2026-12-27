@@ -141,7 +141,7 @@ public class RepositoryManager {
                 ("suryalakkimsetti5186:" + token).getBytes(StandardCharsets.UTF_8));
         return Map.of(
                 "GIT_CONFIG_COUNT", "1",
-                "GIT_CONFIG_KEY_0", "http.extraheader",
+                "GIT_CONFIG_KEY_0", "http." + baseUrl + "/.extraheader",
                 "GIT_CONFIG_VALUE_0", "AUTHORIZATION: basic " + credentials);
     }
 
